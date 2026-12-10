@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظرسنجی لبخند | Labkhand Handbake</title>
+<meta name="description" content="نظرسنجی لبخند درباره پرداخت هزینه محصولات در پانافر">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.survey-title{font-size:32px;line-height:1.7;margin:10px 0 18px;color:#2e2417;}
+@media(max-width:520px){.survey-title{font-size:26px;}}
+.survey-text{font-size:17px;line-height:2.1;color:#3a2d1c;margin:0 0 28px;}
+.survey-form{background:#efe6cd;border:1px solid #d8c391;border-radius:16px;padding:26px 24px;}
+.survey-form label{display:block;font-weight:700;color:#2e2417;margin:0 0 8px;font-size:16px;}
+.survey-form .optional{color:#6f6250;font-weight:400;font-size:14px;}
+.survey-form textarea,.survey-form input[type="text"]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.9;color:#2e2417;background:#f4eedd;border:1.5px solid #b39b63;border-radius:12px;padding:12px 14px;margin:0 0 20px;}
+.survey-form textarea{min-height:150px;resize:vertical;}
+.survey-form textarea:focus,.survey-form input[type="text"]:focus{outline:2px solid #8a5a19;outline-offset:1px;}
+.submit-btn{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;color:#f4eedd;background:#2e2417;border:2px solid #2e2417;border-radius:999px;padding:13px 28px;cursor:pointer;}
+.submit-btn:disabled{opacity:.6;cursor:wait;}
+.form-msg{display:none;margin-top:18px;font-size:16px;line-height:1.9;text-align:center;}
+.form-msg.show{display:block;}
+.form-msg.ok{color:#2e2417;}
+.form-msg.err{color:#8a5a19;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <img class="logo" src="labkhand-logo.svg" alt="Labkhand — لبخند">
+  </header>
+
+  <h1 class="survey-title">ما در خدمت رسانی به پانافر دچار مشکل شده‌ایم و نیاز به کمک شما داریم</h1>
+  <p class="survey-text">اگه میتونستیم، محصولات لبخند رو رایگان تقدیم می‌کردیم. اما نتونستیم این مشکل رو از شما پنهان کنیم که از ابتدای خدمت رسانی ما به پانافر، هزینه بعضی از محصولات پرداخت نشده. ما متوجه شدیم که بعضی از دوستان فراموش میکنن هزینه محصولات رو پرداخت کنن. با توجه به مشغله دوستان در محل کار، درک میکنیم که چنین مشکلی پیش بیاد. راه حل ما اینه که یک دستگاه کارتخوان کنار یخچال قرار بدیم که دوستان همون لحظه به راحتی بتونن پرداخت کنن. اما دوست داریم راهکار شما رو هم راجع به این مشکل دریافت کنیم شاید راه حل‌های بهتری وجود داشته باشه. ممنون از اینکه با هم فکری‌تون کمک می‌کنید یخچال پانافر رو پر نگهداریم</p>
+
+  <form class="survey-form" id="survey-form">
+    <label for="suggestion">راهکار پیشنهادی شما</label>
+    <textarea id="suggestion" name="suggestion" required placeholder="راهکارتون رو اینجا بنویسید"></textarea>
+    <label for="name">نام و نام خانوادگی <span class="optional">(اختیاری)</span></label>
+    <input type="text" id="name" name="name" placeholder="اختیاری">
+    <button class="submit-btn" type="submit" id="submit-btn">ارسال نظر</button>
+    <p class="form-msg ok" id="form-ok">ممنون! نظرتون ثبت شد.</p>
+    <p class="form-msg err" id="form-err">مشکلی پیش اومد؛ لطفاً دوباره امتحان کنید.</p>
+  </form>
+
+  <footer>
+    <a class="ltr insta" href="https://instagram.com/labkhand_handbake" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor" stroke="none"/></svg> @labkhand_handbake</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var form=document.getElementById('survey-form');
+  var btn=document.getElementById('submit-btn');
+  var ok=document.getElementById('form-ok');
+  var err=document.getElementById('form-err');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    ok.classList.remove('show');
+    err.classList.remove('show');
+    btn.disabled=true;
+    btn.textContent='در حال ارسال...';
+    try{
+      var res=await fetch('/api/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:document.getElementById('name').value,
+          suggestion:document.getElementById('suggestion').value
+        })
+      });
+      var data=await res.json();
+      if(res.ok&&data.ok){
+        form.querySelectorAll('textarea,input,button').forEach(function(el){el.disabled=true;});
+        btn.textContent='ارسال شد';
+        ok.classList.add('show');
+      }else{
+        err.classList.add('show');
+        btn.disabled=false;
+        btn.textContent='ارسال نظر';
+      }
+    }catch(ex){
+      err.classList.add('show');
+      btn.disabled=false;
+      btn.textContent='ارسال نظر';
+    }
+  });
+})();
+</script>
+</body>
+</html>
