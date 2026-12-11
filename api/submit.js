@@ -17,7 +17,7 @@ export default async function handler(req, res) {
 
   try {
     const sql = neon(databaseUrl);
-    await sql(CREATE_TABLE);
+    await sql.query(CREATE_TABLE);
 
     if (req.method === 'GET') {
       const rows = await sql`SELECT COUNT(*) AS count FROM survey_responses`;
