@@ -28,7 +28,7 @@ try {
         const cells = [...document.querySelectorAll('.price-cell')];
         const prices = [...document.querySelectorAll('.price-amount')];
         const catalogGrid = document.querySelector('.product-grid');
-        const columnCount = catalogGrid ? getComputedStyle(catalogGrid).gridTemplateColumns.trim().split(/\\s+/).length : 0;
+        const columnCount = catalogGrid ? getComputedStyle(catalogGrid).gridTemplateColumns.trim().split(/\s+/).length : 0;
         const cards = [...document.querySelectorAll('.product-grid .item')];
         const cardErrors = cards.flatMap((card, index) => {
           const info = card.querySelector('.info');
