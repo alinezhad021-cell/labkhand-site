@@ -1,4 +1,4 @@
-// Static pages are generated from data/products.json. Run: npm run build
+// Static pages are generated from data/products.json. Run: npm run generate
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
