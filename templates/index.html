@@ -9,15 +9,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="top-banner" data-taki="هزینه ارسال هنگام سفارش اعلام می‌شود.">هزینه بسته‌بندی و ارسال در قیمت محصولات لحاظ نشده. لطفا هنگام سفارش استعلام بگیرید.</div>
+<div class="top-banner">هزینه ارسال بر اساس نرخ اسنپ در لحظه ارسال محاسبه و هنگام هماهنگی اعلام می‌شود.</div>
 <div class="page">
 
   <header>
     <img class="logo" src="labkhand-logo.svg" alt="Labkhand — لبخند">
-    <div class="mode-switch">
-      <button type="button" class="mode-btn active" data-mode="omde">قیمت محصولات به صورت عمده</button>
-      <button type="button" class="mode-btn" data-mode="taki">قیمت محصولات به صورت تکی</button>
-    </div>
+    <p class="price-intro">قیمت‌های عمده و تکی هر محصول در کنار هم نمایش داده شده‌اند.</p>
   </header>
 
 {{CATALOG}}
@@ -32,19 +29,5 @@
   </footer>
 
 </div>
-<script>
-(function(){
-  var swaps=document.querySelectorAll('[data-taki]');
-  swaps.forEach(function(el){el.dataset.omde=el.textContent;});
-  document.querySelectorAll('.mode-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active');
-      var taki=btn.dataset.mode==='taki';
-      swaps.forEach(function(el){el.textContent=taki?el.dataset.taki:el.dataset.omde;});
-    });
-  });
-})();
-</script>
 </body>
 </html>

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/catalog-data-source
+      - feat/dual-price-ui
       - main
   pull_request:
     paths:
@@ -38,3 +39,16 @@ jobs:
         run: npm run check
       - name: Assert generated outputs are committed
         run: git diff --exit-code -- index.html items/
+      - name: Install Playwright Chromium for visual QA
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run responsive layout checks
+        run: node scripts/visual-check.mjs
+      - name: Upload responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dual-price-responsive-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
