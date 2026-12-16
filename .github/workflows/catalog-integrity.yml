@@ -1,0 +1,39 @@
+name: Catalog integrity
+
+on:
+  push:
+    branches:
+      - feat/catalog-data-source
+  pull_request:
+    paths:
+      - "data/**"
+      - "templates/**"
+      - "scripts/**"
+      - "items/**"
+      - "index.html"
+      - "package.json"
+      - ".github/workflows/catalog-integrity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check generator syntax
+        run: node --check scripts/build.mjs
+      - name: Check committed pages match catalog
+        run: npm run check
+      - name: Generate static pages
+        run: npm run build
+      - name: Check generated pages after build
+        run: npm run check
+      - name: Assert generated outputs are committed
+        run: git diff --exit-code -- index.html items/
