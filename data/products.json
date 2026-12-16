@@ -1,0 +1,483 @@
+{
+  "categories": [
+    {
+      "slug": "cake",
+      "name": "کیک‌ها",
+      "active": true
+    },
+    {
+      "slug": "cookie",
+      "name": "کوکی‌ها",
+      "active": true
+    },
+    {
+      "slug": "koluche",
+      "name": "کلوچه‌ها",
+      "active": true,
+      "note": "۶۵ گرمی"
+    },
+    {
+      "slug": "dessert",
+      "name": "دسرها",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "slug": "se-shir",
+      "name": "کیک سه‌شیر",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 164000,
+          "wholesale": 120000
+        }
+      ],
+      "menuDetail": "ظرفی",
+      "pageDetail": "ظرفی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "sharbat",
+      "name": "کیک شربتی",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 116000,
+          "wholesale": 80000
+        }
+      ],
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "khoshk-vanili",
+      "name": "کیک خشک وانیلی",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 104000,
+          "wholesale": 70000
+        }
+      ],
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "khis-ganash",
+      "name": "کیک خیس شکلاتی با گاناش",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 140000,
+          "wholesale": 1000000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null,
+      "legacyPagePricing": {
+        "wholesale": 1100000,
+        "retail": 154000,
+        "reason": "Published detail page differs from menu; do not reconcile without business confirmation."
+      }
+    },
+    {
+      "slug": "khis-shokolati",
+      "name": "کیک خیس شکلاتی",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 116000,
+          "wholesale": 800000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "shokolati-khamei",
+      "name": "کیک شکلاتی خامه‌ای",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 152000,
+          "wholesale": 1100000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "tiramisu-cake",
+      "name": "کیک تیرامیسو",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 164000,
+          "wholesale": 1200000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "havij-eghtesadi",
+      "name": "کیک هویج گردو اقتصادی",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 104000,
+          "wholesale": 700000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "havij-kerem-paniri",
+      "name": "کیک هویج گردو با کرم پنیری",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 152000,
+          "wholesale": 1100000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "marble-havij",
+      "name": "ماربل هویج",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 122000,
+          "wholesale": 85000
+        }
+      ],
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
+      "menuHighlight": true,
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "crumble-sib",
+      "name": "کیک کرامبل سیب",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 158000,
+          "wholesale": 920000
+        }
+      ],
+      "menuDetail": "رینگی · ۸ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۸ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "menuHighlight": true,
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "chai-kerem-paniri",
+      "name": "کیک چای با کرم پنیری",
+      "category": "cake",
+      "variants": [
+        {
+          "retail": 158000,
+          "wholesale": 920000
+        }
+      ],
+      "menuDetail": "رینگی · ۸ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۸ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "menuHighlight": true,
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-ghahve-shokolat",
+      "name": "کوکی قهوه و شکلات",
+      "category": "cookie",
+      "variants": [
+        {
+          "label": "۱۰ گرمی",
+          "retail": 25600,
+          "wholesale": 13000
+        },
+        {
+          "label": "۱۵ گرمی",
+          "retail": 32800,
+          "wholesale": 19000
+        }
+      ],
+      "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-chocolate",
+      "name": "کوکی دبل چاکلت",
+      "category": "cookie",
+      "variants": [
+        {
+          "label": "۱۰ گرمی",
+          "retail": 25600,
+          "wholesale": 13000
+        },
+        {
+          "label": "۱۵ گرمی",
+          "retail": 32800,
+          "wholesale": 19000
+        }
+      ],
+      "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-crinkle",
+      "name": "کوکی کرینکل",
+      "category": "cookie",
+      "variants": [
+        {
+          "label": "۱۰ گرمی",
+          "retail": 24400,
+          "wholesale": 12000
+        },
+        {
+          "label": "۱۵ گرمی",
+          "retail": 31600,
+          "wholesale": 18000
+        }
+      ],
+      "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-newyorki",
+      "name": "کوکی نیویورکی",
+      "category": "cookie",
+      "variants": [
+        {
+          "retail": 106000,
+          "wholesale": 80000
+        }
+      ],
+      "menuDetail": "۶۰ گرمی",
+      "pageDetail": "۶۰ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-lotus",
+      "name": "کوکی لوتوس",
+      "category": "cookie",
+      "variants": [
+        {
+          "retail": 142000,
+          "wholesale": 110000
+        }
+      ],
+      "menuDetail": "۸۰ گرمی",
+      "pageDetail": "۸۰ گرمی",
+      "menuHighlight": true,
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cookie-shokolati-rezhimi",
+      "name": "کوکی شکلاتی رژیمی",
+      "category": "cookie",
+      "variants": [
+        {
+          "retail": 64000,
+          "wholesale": 45000
+        }
+      ],
+      "menuDetail": "۲۰ گرمی",
+      "pageDetail": "۲۰ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "koluche-gerdooi",
+      "name": "کلوچه گردویی",
+      "category": "koluche",
+      "variants": [
+        {
+          "retail": 64000,
+          "wholesale": 45000
+        }
+      ],
+      "pageDetail": "۶۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "koluche-majoon",
+      "name": "کلوچه معجون",
+      "category": "koluche",
+      "variants": [
+        {
+          "retail": 88000,
+          "wholesale": 65000
+        }
+      ],
+      "pageDetail": "۶۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "koluche-khormai",
+      "name": "کلوچه خرمایی",
+      "category": "koluche",
+      "variants": [
+        {
+          "retail": 76000,
+          "wholesale": 55000
+        }
+      ],
+      "pageDetail": "۶۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "koluche-nargili",
+      "name": "کلوچه نارگیلی",
+      "category": "koluche",
+      "variants": [
+        {
+          "retail": 58000,
+          "wholesale": 40000
+        }
+      ],
+      "pageDetail": "۶۵ گرمی",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cheesecake-double-chocolate",
+      "name": "چیزکیک دبل چاکلت",
+      "category": "dessert",
+      "variants": [
+        {
+          "retail": 218000,
+          "wholesale": 1650000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "entremet-tiramisu",
+      "name": "آنترومه تیرامیسو",
+      "category": "dessert",
+      "variants": [
+        {
+          "retail": 212000,
+          "wholesale": 160000
+        }
+      ],
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cheesecake-san-sebastian",
+      "name": "چیزکیک سن سباستین",
+      "category": "dessert",
+      "variants": [
+        {
+          "retail": 224000,
+          "wholesale": 1700000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    },
+    {
+      "slug": "cheesecake-yakhchali",
+      "name": "چیزکیک یخچالی",
+      "category": "dessert",
+      "variants": [
+        {
+          "retail": 140000,
+          "wholesale": 1000000
+        }
+      ],
+      "menuDetail": "رینگی · ۱۰ اسلایس",
+      "menuRetailDetail": "اسلایسی",
+      "pageDetail": "رینگی · ۱۰ اسلایس",
+      "retailUnit": "هر اسلایس",
+      "image": null,
+      "ingredients": null,
+      "description": null
+    }
+  ]
+}

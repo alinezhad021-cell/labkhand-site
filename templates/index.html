@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لبخند | منوی محصولات — Labkhand Handbake</title>
+<meta name="description" content="منوی محصولات لبخند: کیک‌ها، کوکی‌ها، کلوچه‌ها و دسرها — labkhandhandbake.ir">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top-banner" data-taki="هزینه ارسال هنگام سفارش اعلام می‌شود.">هزینه بسته‌بندی و ارسال در قیمت محصولات لحاظ نشده. لطفا هنگام سفارش استعلام بگیرید.</div>
+<div class="page">
+
+  <header>
+    <img class="logo" src="labkhand-logo.svg" alt="Labkhand — لبخند">
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" data-mode="omde">قیمت محصولات به صورت عمده</button>
+      <button type="button" class="mode-btn" data-mode="taki">قیمت محصولات به صورت تکی</button>
+    </div>
+  </header>
+
+{{CATALOG}}
+
+  <div class="contact">
+    <p class="order">برای ثبت سفارش تماس بگیرید: <a class="phone" href="tel:+989021378935">۰۹۰۲۱۳۷۸۹۳۵</a> <a class="tg" href="https://t.me/alirezaalinezhhadd" target="_blank" rel="noopener">یا در تلگرام پیام دهید</a></p>
+    <p class="card"><span class="ltr">۶۲۱۹ ۸۶۱۹ ۰۵۸۴ ۲۷۰۳</span> | به نام راحله آدمی</p>
+  </div>
+
+  <footer>
+    <a class="ltr insta" href="https://instagram.com/labkhand_handbake" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor" stroke="none"/></svg> @labkhand_handbake</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var swaps=document.querySelectorAll('[data-taki]');
+  swaps.forEach(function(el){el.dataset.omde=el.textContent;});
+  document.querySelectorAll('.mode-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var taki=btn.dataset.mode==='taki';
+      swaps.forEach(function(el){el.textContent=taki?el.dataset.taki:el.dataset.omde;});
+    });
+  });
+})();
+</script>
+</body>
+</html>
