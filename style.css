@@ -132,3 +132,6 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid #cbbd9d;display:fle
   .product-grid .price-amount small{font-size:9px}
   .item-head .price-amount{font-size:17px}
 }
+
+/* Accessible primary heading; approved visual design remains unchanged. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -7,6 +7,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/build.mjs --check",
-    "generate": "node scripts/build.mjs"
+    "generate": "node scripts/build.mjs",
+    "seo:check": "node scripts/seo-check.mjs"
   }
 }
