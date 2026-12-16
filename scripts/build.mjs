@@ -28,13 +28,19 @@ function renderCatalog(d){
     return `  <!-- ${esc(c.name)} -->\n  <section class="catalog-section">\n    <h2>${esc(c.name)}</h2>\n${c.note?`    <p class="section-note">${esc(c.note)}</p>\n`:""}    <div class="product-grid">\n${ps.map(p=>"      "+renderMenuProduct(p)).join("\n")}\n    </div>\n  </section>`;
   }).join("\n\n");
 }
-function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}
+function renderIndex(t,d){
+  return t.replace("{{CATALOG}}",renderCatalog(d))
+          .replace("{{HOME_SEO_META}}",seoTags("لبخند | منوی محصولات — Labkhand Handbake","منوی محصولات لبخند: کیک‌ها، کوکی‌ها، کلوچه‌ها و دسرها — labkhandhandbake.ir",SITE_ROOT))
+          .replace("{{HOME_SCHEMA}}",ldScript(homeSchema()));
+}
 function renderItem(t,p){
   const head=`  <div class="item-head">\n    <h1>${esc(p.name)}</h1>\n${p.pageDetail?`    <p class="item-detail">${esc(p.pageDetail)}</p>\n`:""}    <div class="product-price-list">${p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${priceCells(v,p)}</div>`).join("")}</div>\n  </div>`;
   const photo=p.image?`<img class="product-photo" src="../${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy">`:`<div class="photo-ph">عکس محصول به‌زودی اضافه می‌شود</div>`;
   const content=p.ingredients?.length?`<p>${p.ingredients.map(x=>esc(x)).join("، ")}</p>${p.description?`\n    <p>${esc(p.description)}</p>`:""}`:`<p>${p.description?esc(p.description):"توضیحات و مواد تشکیل‌دهندهٔ این محصول به‌زودی اضافه می‌شود."}</p>`;
-  return t.replace("{{TITLE}}",esc(p.seoTitle||`${p.name} | لبخند`))
-          .replace("{{META_DESCRIPTION}}",esc(p.seoDescription||`${p.name} — منوی محصولات لبخند (Labkhand Handbake)`))
+  return t.replace("{{TITLE}}",esc(pageTitle(p)))
+          .replace("{{META_DESCRIPTION}}",esc(pageDescription(p)))
+          .replace("{{SEO_META}}",seoTags(pageTitle(p),pageDescription(p),pageUrl(p)))
+          .replace("{{SCHEMA_JSONLD}}",ldScript(productSchema(p)))
           .replace("{{HEAD}}",head).replace("{{PHOTO}}",photo).replace("{{DESCRIPTION}}",content);
 }
 function validateCatalog(d){
@@ -51,10 +57,48 @@ function validateCatalog(d){
   }
 }
 const data=JSON.parse(await read('data/products.json'));
+const SITE_ORIGIN="https://labkhandhandbake.ir";
+const SITE_ROOT=SITE_ORIGIN+"/";
+const categoryNames=new Map(data.categories.map(c=>[c.slug,c.name]));
+function pageTitle(p){return p.seoTitle||`${p.name} | قیمت عمده و تکی | لبخند`;}
+function pageDescription(p){
+  if(p.seoDescription)return p.seoDescription;
+  const detail=p.pageDetail?` (${p.pageDetail})`:"";
+  return `${p.name}${detail} از ${categoryNames.get(p.category)} لبخند؛ مشاهده قیمت عمده و تکی، مشخصات محصول و راه‌های تماس برای هماهنگی.`;
+}
+function pageUrl(p){return `${SITE_ORIGIN}/items/${p.slug}`;}
+function seoTags(title,description,canonical){
+  return `<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لبخند">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta name="twitter:card" content="summary">`;
+}
+function ldScript(obj){return `<script type="application/ld+json">\n${JSON.stringify(obj,null,2).replace(/</g,"\\u003c")}\n</script>`;}
+function homeSchema(){return {"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":SITE_ROOT+"#organization","name":"لبخند","url":SITE_ROOT,"logo":SITE_ORIGIN+"/labkhand-logo.svg","sameAs":["https://instagram.com/labkhand_handbake"]},
+  {"@type":"WebSite","@id":SITE_ROOT+"#website","name":"لبخند","url":SITE_ROOT,"inLanguage":"fa-IR","publisher":{"@id":SITE_ROOT+"#organization"}}
+]};}
+function productSchema(p){
+  const u=pageUrl(p);
+  const product={"@type":"Product","@id":u+"#product","name":p.name,"url":u,"description":p.description||pageDescription(p),"category":categoryNames.get(p.category),"brand":{"@type":"Brand","name":"لبخند"}};
+  if(p.image)product.image=SITE_ORIGIN+"/"+p.image;
+  return {"@context":"https://schema.org","@graph":[
+    {"@type":"BreadcrumbList","@id":u+"#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"منوی محصولات لبخند","item":SITE_ROOT},{"@type":"ListItem","position":2,"name":p.name,"item":u}]},product
+  ]};
+}
+function sitemap(d){
+  const urls=[SITE_ROOT,...d.products.filter(p=>p.available!==false && d.categories.some(c=>c.slug===p.category && c.active!==false)).map(pageUrl)];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
+}
+
 validateCatalog(data);
 const indexTemplate=await read('templates/index.html');
 const itemTemplate=await read('templates/item.html');
-const expected=[['index.html',renderIndex(indexTemplate,data)],...data.products.map(p=>[`items/${p.slug}.html`,renderItem(itemTemplate,p)])];
+const expected=[['index.html',renderIndex(indexTemplate,data)],...data.products.map(p=>[`items/${p.slug}.html`,renderItem(itemTemplate,p)]),['sitemap.xml',sitemap(data)]];
 const check=process.argv.includes('--check');
 let errors=0;
 for(const [path,html] of expected){
