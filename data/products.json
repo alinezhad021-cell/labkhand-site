@@ -77,8 +77,8 @@
       "category": "cake",
       "variants": [
         {
-          "retail": 140000,
-          "wholesale": 1000000
+          "retail": 154000,
+          "wholesale": 1100000
         }
       ],
       "menuDetail": "رینگی · ۱۰ اسلایس",
@@ -87,12 +87,7 @@
       "retailUnit": "هر اسلایس",
       "image": null,
       "ingredients": null,
-      "description": null,
-      "legacyPagePricing": {
-        "wholesale": 1100000,
-        "retail": 154000,
-        "reason": "Published detail page differs from menu; do not reconcile without business confirmation."
-      }
+      "description": null
     },
     {
       "slug": "khis-shokolati",

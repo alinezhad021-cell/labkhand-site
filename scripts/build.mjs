@@ -4,7 +4,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFile(join(root, path), 'utf8');
-s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function money(n){return Number(n).toLocaleString("en-US").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)])+" تومان";}
 function renderMenuProduct(p) {
   const title=`<span class="name${p.menuHighlight?" autumn":""}">${esc(p.name)}</span>`;
@@ -25,7 +25,7 @@ function renderCatalog(d) {
 }
 function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}
 function renderItem(t,p){
-  const pricing=p.legacyPagePricing?p.legacyPagePricing:p.variants[0];
+  const pricing=p.variants[0];
   const label=(key,v)=>`${esc(v.label)}: ${money(v[key])}`;
   const wholesale=p.variants.length>1?p.variants.map(v=>label("wholesale",v)).join(" · "):money(pricing.wholesale);
   const retail=p.variants.length>1?p.variants.map(v=>label("retail",v)).join(" · "):money(pricing.retail);
@@ -47,7 +47,6 @@ function validateCatalog(d){
     if(!ids.has(p.category)||!p.name||!Array.isArray(p.variants)||!p.variants.length)throw Error("Invalid product "+p.slug);
     for(const v of p.variants){if(!Number.isSafeInteger(v.wholesale)||v.wholesale<=0||!Number.isSafeInteger(v.retail)||v.retail<=0)throw Error("Invalid price in "+p.slug);}
     if(p.variants.length>1&&p.variants.some(v=>!v.label))throw Error("Multi-variant product requires variant labels: "+p.slug);
-    if(p.legacyPagePricing&&p.variants.length!==1)throw Error("Legacy price exception only supports single variant: "+p.slug);
     if(p.image&&!/^img\/[a-zA-Z0-9/_-]+\.(?:jpe?g|png|webp|avif)$/.test(p.image))throw Error("Invalid image path for "+p.slug);
   }
 }
@@ -71,5 +70,4 @@ for(const [path,html] of expected){
 const listed=(await readdir(join(root,'items'))).filter(x=>x.endsWith('.html'));
 const expectedSlugs=new Set(data.products.map(p=>p.slug+'.html'));
 for(const file of listed){if(!expectedSlugs.has(file)){console.error('Unexpected old product page:',file);errors++;}}
-for(const p of data.products.filter(p=>p.legacyPagePricing))console.warn('Price conflict retained for manual review:',p.slug);
 if(errors){process.exitCode=1;}else console.log(check?'Generated pages match the catalog.':`Generated ${expected.length} HTML pages.`);
