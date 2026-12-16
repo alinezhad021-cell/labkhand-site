@@ -1,1 +1,12 @@
-{"dependencies":{"@neondatabase/serverless":"^1.2.2"},"name":"labkhand-site","private":true,"type":"module"}
+{
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "name": "labkhand-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/build.mjs --check",
+    "generate": "node scripts/build.mjs"
+  }
+}
