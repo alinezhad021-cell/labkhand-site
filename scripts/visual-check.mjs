@@ -27,6 +27,26 @@ try {
         const viewport = window.innerWidth;
         const cells = [...document.querySelectorAll('.price-cell')];
         const prices = [...document.querySelectorAll('.price-amount')];
+        const catalogGrid = document.querySelector('.product-grid');
+        const columnCount = catalogGrid ? getComputedStyle(catalogGrid).gridTemplateColumns.trim().split(/\\s+/).length : 0;
+        const cards = [...document.querySelectorAll('.product-grid .item')];
+        const cardErrors = cards.flatMap((card, index) => {
+          const info = card.querySelector('.info');
+          const price = card.querySelector('.price-pair');
+          const name = card.querySelector('h3.name');
+          const link = card.querySelector('a.view-btn');
+          if (!info || !price || !name || !link) return ['card ' + index + ' missing required region'];
+          const body = card.getBoundingClientRect();
+          const head = info.getBoundingClientRect();
+          const cost = price.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          const errors = [];
+          if (head.bottom > cost.top + 2) errors.push('card ' + index + ': pricing overlaps identity');
+          if (linkRect.bottom > cost.top + 2) errors.push('card ' + index + ': link overlaps pricing');
+          if (cost.left < body.left - 2 || cost.right > body.right + 2) errors.push('card ' + index + ': price panel outside card');
+          if (card.scrollWidth > card.clientWidth + 2) errors.push('card ' + index + ': card content overflows');
+          return errors;
+        });
         const badPrices = prices.flatMap((el, index) => {
           const rect = el.getBoundingClientRect();
           const parent = el.closest('.price-cell')?.getBoundingClientRect();
@@ -40,11 +60,17 @@ try {
           wholesale: document.querySelectorAll('.price-wholesale').length,
           retail: document.querySelectorAll('.price-retail').length,
           toggleCount: document.querySelectorAll('.mode-switch, .mode-btn').length,
-          badPrices,
+          badPrices, cardErrors, columnCount, cards: cards.length,
           links: [...document.querySelectorAll('a[href^="items/"]')].map(a => a.getAttribute('href'))
         };
       });
       if (measured.docWidth > measured.viewport + 2) failures.push(path + ' @' + width + ': horizontal scroll ' + measured.docWidth);
+      if (path === 'index.html') {
+        const expectedColumns = width >= 760 ? 2 : 1;
+        if (measured.columnCount !== expectedColumns) failures.push(path + ' @' + width + ': expected ' + expectedColumns + ' columns, got ' + measured.columnCount);
+        if (measured.cards !== 26) failures.push(path + ' @' + width + ': expected 26 product cards, got ' + measured.cards);
+      }
+      failures.push(...measured.cardErrors.map(x => path + ' @' + width + ': ' + x));
       if (!measured.cells || measured.wholesale !== measured.retail) failures.push(path + ' @' + width + ': unpaired price cells');
       if (measured.toggleCount) failures.push(path + ' @' + width + ': old toggle still visible');
       failures.push(...measured.badPrices.map(x => path + ' @' + width + ': ' + x));

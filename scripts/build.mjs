@@ -13,19 +13,19 @@ function priceCells(v,p){
   return `<div class="price-pair" aria-label="قیمت عمده و تکی">${labels.map(l=>`<div class="price-cell price-${l.kind}"><span class="price-type">${l.name}${l.unit?` <small>(${l.unit})</small>`:""}</span><span class="price-amount"><bdi>${persianNum(v[l.kind])}</bdi><small> تومان</small></span></div>`).join("")}</div>`;
 }
 function renderMenuProduct(p){
-  const title=`<span class="name${p.menuHighlight?" autumn":""}">${esc(p.name)}</span>`;
+  const title=`<h3 class="name${p.menuHighlight?" autumn":""}">${esc(p.name)}</h3>`;
   const href=`<a class="view-btn" href="items/${p.slug}.html">مشاهده مواد اولیه و تصویر</a>`;
   if(p.variants.length>1){
     const rows=p.variants.map(v=>`<div class="vrow"><span class="vlabel">${esc(v.label)}</span>${priceCells(v,p)}</div>`).join("");
-    return `<div class="item multi"><div class="info">${title}${href}</div><div class="variant-list">${rows}</div></div>`;
+    return `<article class="item multi"><div class="info">${title}${href}</div><div class="variant-list">${rows}</div></article>`;
   }
   const detail=p.menuDetail?`<span class="detail">${esc(p.menuDetail)}</span>`:"";
-  return `<div class="item"><div class="info">${title}${detail}${href}</div>${priceCells(p.variants[0],p)}</div>`;
+  return `<article class="item"><div class="info">${title}${detail}${href}</div>${priceCells(p.variants[0],p)}</article>`;
 }
 function renderCatalog(d){
   return d.categories.filter(c=>c.active!==false).map(c=>{
     const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);
-    return `  <!-- ${esc(c.name)} -->\n  <section>\n    <h2>${esc(c.name)}</h2>\n${c.note?`    <p class="section-note">${esc(c.note)}</p>\n`:""}${ps.map(p=>"    "+renderMenuProduct(p)).join("\n")}\n  </section>`;
+    return `  <!-- ${esc(c.name)} -->\n  <section class="catalog-section">\n    <h2>${esc(c.name)}</h2>\n${c.note?`    <p class="section-note">${esc(c.note)}</p>\n`:""}    <div class="product-grid">\n${ps.map(p=>"      "+renderMenuProduct(p)).join("\n")}\n    </div>\n  </section>`;
   }).join("\n\n");
 }
 function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}

@@ -59,40 +59,75 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid #cbbd9d;display:fle
 .item-price + .item-price{margin-top:4px;font-size:19px}
 @media(max-width:520px){.mode-btn{font-size:15px;padding:9px 14px}}
 
-/* Two-price catalog: keep the existing cream, brown and Gramophone visual language. */
+/* Product catalog: calm cards with one clear reading path.
+   Existing cream/brown palette, Gramophone typography and detail pages remain unchanged. */
 .price-intro{font-size:14px;color:#6f6250;margin:16px 0 0;text-align:center;line-height:1.9}
-.item,.item.multi{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);align-items:start;column-gap:14px;row-gap:8px;margin-bottom:17px}
-.item .info{min-width:0}
-.item .name{white-space:normal}
-.item .dots{display:none}
-.price-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;width:100%}
-.price-cell{min-width:0;border:1px solid #d8c391;border-radius:10px;padding:7px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#efe6cd;text-align:center;font-variant-numeric:tabular-nums}
-.price-cell.price-wholesale{background:#e6ddc8}
-.price-type{font-size:12px;color:#57482f;font-weight:700;line-height:1.5;white-space:nowrap}
-.price-type small{font-size:10px;font-weight:400}
-.price-amount{display:block;white-space:nowrap;font-size:16px;line-height:1.4;font-weight:800;color:#2e2417;direction:rtl}
-.price-amount small{font-size:10px;font-weight:400;color:#57482f}
-.variant-list{display:flex;flex-direction:column;gap:8px;min-width:0}
-.vrow{display:grid;grid-template-columns:1fr;gap:4px;margin:0;padding:0}
-.vrow .vlabel{font-size:12px;line-height:1.4;color:#6f6250;font-weight:700}
+.catalog-section{padding-top:30px}
+.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+.product-grid .item,.product-grid .item.multi{
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;
+  margin:0;padding:16px;border:1px solid #d8c391;border-radius:14px;
+  background:#fbf7ec;box-shadow:0 1px 3px rgba(46,36,23,.045);min-width:0
+}
+.product-grid .item .info{
+  display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;
+  gap:5px;min-width:0
+}
+.product-grid .item .name{
+  margin:0;font-size:19px;line-height:1.55;font-weight:800;
+  color:#2e2417;white-space:normal;overflow-wrap:break-word
+}
+.product-grid .item .detail{font-size:13.5px;line-height:1.6;color:#6f6250}
+.product-grid .item .view-btn{
+  display:inline-flex;align-items:center;align-self:flex-start;min-height:38px;
+  margin-top:3px;padding:3px 0;border:0;border-bottom:1px dotted #b39b63;
+  border-radius:0;background:transparent;color:#8a5a19;
+  font-family:inherit;font-size:12.5px;line-height:1.7;text-decoration:none
+}
+.product-grid .item .view-btn:hover,.product-grid .item .view-btn:active{
+  background:transparent;border-color:#2e2417;color:#2e2417
+}
+.product-grid .item .view-btn:focus-visible{
+  outline:2px solid #8a5a19;outline-offset:3px;border-radius:2px
+}
+.product-grid .price-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;margin-top:auto;padding:3px;min-width:0;width:100%;
+  border:1px solid #d8c391;border-radius:12px;
+  background:#efe6cd;overflow:hidden
+}
+.product-grid .price-cell,.product-grid .price-cell.price-wholesale{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:0;padding:8px 3px 9px;
+  border:0;border-radius:0;background:transparent;text-align:center
+}
+.product-grid .price-cell.price-retail{border-inline-start:1px solid #cbbd9d}
+.product-grid .price-type{font-size:12px;line-height:1.6;color:#57482f;font-weight:700;white-space:nowrap}
+.product-grid .price-type small{font-size:10px;font-weight:400}
+.product-grid .price-amount{
+  display:block;direction:rtl;font-size:16px;font-weight:800;
+  font-variant-numeric:tabular-nums;line-height:1.5;color:#2e2417;white-space:nowrap
+}
+.product-grid .price-amount small{font-size:10px;font-weight:400;color:#57482f}
+.product-grid .variant-list{display:flex;flex-direction:column;gap:10px;margin-top:auto;min-width:0}
+.product-grid .vrow{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;min-width:0}
+.product-grid .vrow .vlabel{font-size:12.5px;line-height:1.5;color:#6f6250;font-weight:700}
+.product-grid .vrow .price-pair{margin-top:0}
 .product-price-list{max-width:390px;margin:20px auto 0;display:flex;flex-direction:column;gap:12px}
 .product-price-row{width:100%}
 .product-variant-label{text-align:right;color:#6f6250;font-size:14px;margin:0 0 5px}
 .item-head .price-amount{font-size:20px}
 .item-head .price-type{font-size:13px}
-@media(max-width:600px){
-  .item,.item.multi{grid-template-columns:minmax(0,1fr);gap:7px;padding-bottom:15px;border-bottom:1px dotted #cbbd9d}
-  .item .info{gap:1px}
-  .item .name{font-size:17px}
-  .price-pair{gap:8px}
-  .price-amount{font-size:17px}
-  .vrow{grid-template-columns:minmax(58px,auto) minmax(0,1fr);align-items:center;gap:7px}
-  .vrow .vlabel{font-size:12px;white-space:normal}
+@media(min-width:760px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:520px){
+  .product-grid .item,.product-grid .item.multi{padding:14px}
+  .product-grid .item .name{font-size:18px}
 }
 @media(max-width:360px){
   .page{padding-left:16px;padding-right:16px}
-  .price-amount{font-size:15px}
-  .price-cell{padding:7px 4px}
-  .price-amount small{font-size:9px}
+  .product-grid .price-amount{font-size:15px}
+  .product-grid .price-amount small{font-size:9px}
   .item-head .price-amount{font-size:17px}
 }
