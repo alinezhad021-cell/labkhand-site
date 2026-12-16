@@ -1,0 +1,69 @@
+// Visual regression smoke test for generated static pages.
+// Requires Playwright and Chromium on CI; the public site stays dependency-free.
+import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const root = resolve(import.meta.dirname, '..');
+const widths = [320, 360, 390, 768, 1280];
+const pages = ['index.html', 'items/khis-ganash.html', 'items/cookie-chocolate.html'];
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+await mkdir(resolve(root, 'qa-screenshots'), { recursive: true });
+const failures = [];
+try {
+  for (const width of widths) {
+    const page = await browser.newPage({ viewport: { width, height: 850 }, deviceScaleFactor: 1 });
+    for (const path of pages) {
+      const url = pathToFileURL(resolve(root, path)).href;
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.screenshot({
+        path: resolve(root, 'qa-screenshots', path.replaceAll('/', '-') + '-' + width + '.png'),
+        fullPage: true,
+        animations: 'disabled'
+      });
+      const measured = await page.evaluate(() => {
+        const docWidth = document.documentElement.scrollWidth;
+        const viewport = window.innerWidth;
+        const cells = [...document.querySelectorAll('.price-cell')];
+        const prices = [...document.querySelectorAll('.price-amount')];
+        const badPrices = prices.flatMap((el, index) => {
+          const rect = el.getBoundingClientRect();
+          const parent = el.closest('.price-cell')?.getBoundingClientRect();
+          if (!parent) return ['price ' + index + ' missing cell'];
+          if (rect.left < parent.left - 2 || rect.right > parent.right + 2 || el.scrollWidth > el.clientWidth + 2)
+            return ['price ' + index + ' overflows its cell'];
+          return [];
+        });
+        return {
+          docWidth, viewport, cells: cells.length,
+          wholesale: document.querySelectorAll('.price-wholesale').length,
+          retail: document.querySelectorAll('.price-retail').length,
+          toggleCount: document.querySelectorAll('.mode-switch, .mode-btn').length,
+          badPrices,
+          links: [...document.querySelectorAll('a[href^="items/"]')].map(a => a.getAttribute('href'))
+        };
+      });
+      if (measured.docWidth > measured.viewport + 2) failures.push(path + ' @' + width + ': horizontal scroll ' + measured.docWidth);
+      if (!measured.cells || measured.wholesale !== measured.retail) failures.push(path + ' @' + width + ': unpaired price cells');
+      if (measured.toggleCount) failures.push(path + ' @' + width + ': old toggle still visible');
+      failures.push(...measured.badPrices.map(x => path + ' @' + width + ': ' + x));
+      if (path === 'index.html') {
+        if (measured.links.length !== 26) failures.push('Menu must link to 26 product pages, found ' + measured.links.length);
+        for (const href of measured.links) {
+          if (!(await page.locator('a[href="' + href + '"]').count())) failures.push('Missing menu anchor: ' + href);
+        }
+      }
+      console.log(path + ' ' + width + 'px:', JSON.stringify({ width: measured.docWidth, prices: measured.cells, badPrices: measured.badPrices.length }));
+    }
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
+if (failures.length) {
+  console.error('Visual QA failures:\n' + failures.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log('Visual QA passed at all widths and representative pages.');
+}
