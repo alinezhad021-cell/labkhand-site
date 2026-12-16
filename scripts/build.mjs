@@ -6,18 +6,23 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFile(join(root, path), 'utf8');
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function money(n){return Number(n).toLocaleString("en-US").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)])+" تومان";}
-function renderMenuProduct(p) {
+n=>Number(n).toLocaleString("en-US").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)])
+function priceCells(v,p){
+  const ring=p.retailUnit==="هر اسلایس";
+  const labels=[{kind:"wholesale",name:"عمده",unit:ring?"کیک کامل":""},{kind:"retail",name:"تکی",unit:ring?"هر اسلایس":""}];
+  return `<div class="price-pair" aria-label="قیمت عمده و تکی">${labels.map(l=>`<div class="price-cell price-${l.kind}"><span class="price-type">${l.name}${l.unit?` <small>(${l.unit})</small>`:""}</span><span class="price-amount"><bdi>${persianNum(v[l.kind])}</bdi><small> تومان</small></span></div>`).join("")}</div>`;
+}
+function renderMenuProduct(p){
   const title=`<span class="name${p.menuHighlight?" autumn":""}">${esc(p.name)}</span>`;
   const href=`<a class="view-btn" href="items/${p.slug}.html">مشاهده مواد اولیه و تصویر</a>`;
   if(p.variants.length>1){
-    const rows=p.variants.map(v=>`<div class="vrow"><span class="vlabel">${esc(v.label)}</span><span class="dots"></span><span class="price" data-taki="${money(v.retail)}">${money(v.wholesale)}</span></div>`).join("");
-    return `<div class="item multi"><div class="info">${title}${href}</div>${rows}</div>`;
+    const rows=p.variants.map(v=>`<div class="vrow"><span class="vlabel">${esc(v.label)}</span>${priceCells(v,p)}</div>`).join("");
+    return `<div class="item multi"><div class="info">${title}${href}</div><div class="variant-list">${rows}</div></div>`;
   }
-  const detail=p.menuDetail?`<span class="detail"${p.menuRetailDetail?` data-taki="${esc(p.menuRetailDetail)}"`:""}>${esc(p.menuDetail)}</span>`:"";
-  const v=p.variants[0];
-  return `<div class="item"><div class="info">${title}${detail}${href}</div><span class="dots"></span><span class="price" data-taki="${money(v.retail)}">${money(v.wholesale)}</span></div>`;
+  const detail=p.menuDetail?`<span class="detail">${esc(p.menuDetail)}</span>`:"";
+  return `<div class="item"><div class="info">${title}${detail}${href}</div>${priceCells(p.variants[0],p)}</div>`;
 }
-function renderCatalog(d) {
+function renderCatalog(d){
   return d.categories.filter(c=>c.active!==false).map(c=>{
     const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);
     return `  <!-- ${esc(c.name)} -->\n  <section>\n    <h2>${esc(c.name)}</h2>\n${c.note?`    <p class="section-note">${esc(c.note)}</p>\n`:""}${ps.map(p=>"    "+renderMenuProduct(p)).join("\n")}\n  </section>`;
@@ -25,12 +30,7 @@ function renderCatalog(d) {
 }
 function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}
 function renderItem(t,p){
-  const pricing=p.variants[0];
-  const label=(key,v)=>`${esc(v.label)}: ${money(v[key])}`;
-  const wholesale=p.variants.length>1?p.variants.map(v=>label("wholesale",v)).join(" · "):money(pricing.wholesale);
-  const retail=p.variants.length>1?p.variants.map(v=>label("retail",v)).join(" · "):money(pricing.retail);
-  const retailHeading=`قیمت تکی${p.retailUnit?` (${esc(p.retailUnit)})`:""}:`;
-  const head=`  <div class="item-head">\n    <h1>${esc(p.name)}</h1>\n${p.pageDetail?`    <p class="item-detail">${esc(p.pageDetail)}</p>\n`:""}    <p class="item-price">قیمت عمده: ${wholesale}</p>\n    <p class="item-price">${retailHeading} ${retail}</p>\n  </div>`;
+  const head=`  <div class="item-head">\n    <h1>${esc(p.name)}</h1>\n${p.pageDetail?`    <p class="item-detail">${esc(p.pageDetail)}</p>\n`:""}    <div class="product-price-list">${p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${priceCells(v,p)}</div>`).join("")}</div>\n  </div>`;
   const photo=p.image?`<img class="product-photo" src="../${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy">`:`<div class="photo-ph">عکس محصول به‌زودی اضافه می‌شود</div>`;
   const content=p.ingredients?.length?`<p>${p.ingredients.map(x=>esc(x)).join("، ")}</p>${p.description?`\n    <p>${esc(p.description)}</p>`:""}`:`<p>${p.description?esc(p.description):"توضیحات و مواد تشکیل‌دهندهٔ این محصول به‌زودی اضافه می‌شود."}</p>`;
   return t.replace("{{TITLE}}",esc(p.seoTitle||`${p.name} | لبخند`))
