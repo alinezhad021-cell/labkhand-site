@@ -30,6 +30,13 @@ try {
         const catalogGrid = document.querySelector('.product-grid');
         const columnCount = catalogGrid ? getComputedStyle(catalogGrid).gridTemplateColumns.trim().split(/\s+/).length : 0;
         const cards = [...document.querySelectorAll('.product-grid .item')];
+        const categoryErrors = [...document.querySelectorAll('.catalog-section')].flatMap((section, index) => {
+          const heading = section.querySelector('h2');
+          const note = section.querySelector('.section-note');
+          if (!heading || getComputedStyle(heading).textAlign !== 'center') return ['category ' + index + ': heading is not centered'];
+          if (note && getComputedStyle(note).textAlign !== 'center') return ['category ' + index + ': note is not centered'];
+          return [];
+        });
         const cardErrors = cards.flatMap((card, index) => {
           const info = card.querySelector('.info');
           const price = card.querySelector('.price-pair');
@@ -40,7 +47,12 @@ try {
           const head = info.getBoundingClientRect();
           const cost = price.getBoundingClientRect();
           const linkRect = link.getBoundingClientRect();
+          const nameRect = name.getBoundingClientRect();
+          const center = head.left + head.width / 2;
           const errors = [];
+          if (getComputedStyle(info).textAlign !== 'center') errors.push('card ' + index + ': text is not centered');
+          if (Math.abs(nameRect.left + nameRect.width / 2 - center) > 2) errors.push('card ' + index + ': title not centered');
+          if (Math.abs(linkRect.left + linkRect.width / 2 - center) > 2) errors.push('card ' + index + ': link not centered');
           if (head.bottom > cost.top + 2) errors.push('card ' + index + ': pricing overlaps identity');
           if (linkRect.bottom > cost.top + 2) errors.push('card ' + index + ': link overlaps pricing');
           if (cost.left < body.left - 2 || cost.right > body.right + 2) errors.push('card ' + index + ': price panel outside card');
@@ -60,7 +72,7 @@ try {
           wholesale: document.querySelectorAll('.price-wholesale').length,
           retail: document.querySelectorAll('.price-retail').length,
           toggleCount: document.querySelectorAll('.mode-switch, .mode-btn').length,
-          badPrices, cardErrors, columnCount, cards: cards.length,
+          badPrices, cardErrors, categoryErrors, columnCount, cards: cards.length,
           links: [...document.querySelectorAll('a[href^="items/"]')].map(a => a.getAttribute('href'))
         };
       });
@@ -71,6 +83,7 @@ try {
         if (measured.cards !== 26) failures.push(path + ' @' + width + ': expected 26 product cards, got ' + measured.cards);
       }
       failures.push(...measured.cardErrors.map(x => path + ' @' + width + ': ' + x));
+      failures.push(...measured.categoryErrors.map(x => path + ' @' + width + ': ' + x));
       if (!measured.cells || measured.wholesale !== measured.retail) failures.push(path + ' @' + width + ': unpaired price cells');
       if (measured.toggleCount) failures.push(path + ' @' + width + ': old toggle still visible');
       failures.push(...measured.badPrices.map(x => path + ' @' + width + ': ' + x));
