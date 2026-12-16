@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/catalog-data-source
+      - feat/dual-price-ui
       - main
   pull_request:
     paths:
