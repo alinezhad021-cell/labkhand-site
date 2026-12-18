@@ -436,7 +436,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/cheesecake-double-chocolate.webp",
+      "imageAlt": "یک برش چیزکیک دبل چاکلت لبخند با پایهٔ شکلاتی و تزیین بیسکویت",
       "ingredients": null,
       "description": null
     },
