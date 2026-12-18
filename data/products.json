@@ -181,7 +181,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/havij-kerem-paniri.webp",
+      "imageAlt": "کیک هویج گردو لبخند با لایهٔ کرم پنیری و تزیین گردو",
       "ingredients": null,
       "description": null
     },
@@ -281,7 +282,8 @@
         }
       ],
       "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
-      "image": null,
+      "image": "img/cookie-chocolate.webp",
+      "imageAlt": "کوکی دبل چاکلت لبخند با خمیر کاکائویی و تکه‌های شکلات",
       "ingredients": null,
       "description": null
     },
@@ -354,7 +356,8 @@
       ],
       "menuDetail": "۲۰ گرمی",
       "pageDetail": "۲۰ گرمی",
-      "image": null,
+      "image": "img/cookie-shokolati-rezhimi.webp",
+      "imageAlt": "کوکی شکلاتی رژیمی لبخند با تکه‌های شکلات روی کوکی",
       "ingredients": null,
       "description": null
     },
