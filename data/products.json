@@ -123,7 +123,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/shokolati-khamei.webp",
+      "imageAlt": "کیک شکلاتی خامه‌ای لبخند با رویهٔ خامه‌ای",
       "ingredients": null,
       "description": null
     },
