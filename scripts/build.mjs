@@ -31,7 +31,7 @@ function renderCatalog(d){
 function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}
 function renderItem(t,p){
   const head=`  <div class="item-head">\n    <h1>${esc(p.name)}</h1>\n${p.pageDetail?`    <p class="item-detail">${esc(p.pageDetail)}</p>\n`:""}    <div class="product-price-list">${p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${priceCells(v,p)}</div>`).join("")}</div>\n  </div>`;
-  const photo=p.image?`<img class="product-photo" src="../${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy">`:`<div class="photo-ph">عکس محصول به‌زودی اضافه می‌شود</div>`;
+  const photo=p.image?`<img class="product-photo photo-img" src="../${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy">`:`<div class="photo-ph">عکس محصول به‌زودی اضافه می‌شود</div>`;
   const content=p.ingredients?.length?`<p>${p.ingredients.map(x=>esc(x)).join("، ")}</p>${p.description?`\n    <p>${esc(p.description)}</p>`:""}`:`<p>${p.description?esc(p.description):"توضیحات و مواد تشکیل‌دهندهٔ این محصول به‌زودی اضافه می‌شود."}</p>`;
   return t.replace("{{TITLE}}",esc(p.seoTitle||`${p.name} | لبخند`))
           .replace("{{META_DESCRIPTION}}",esc(p.seoDescription||`${p.name} — منوی محصولات لبخند (Labkhand Handbake)`))

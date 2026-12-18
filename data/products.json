@@ -357,7 +357,8 @@
         }
       ],
       "pageDetail": "۶۵ گرمی",
-      "image": null,
+      "image": "img/koluche.webp",
+      "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
       "description": null
     },
@@ -372,7 +373,8 @@
         }
       ],
       "pageDetail": "۶۵ گرمی",
-      "image": null,
+      "image": "img/koluche.webp",
+      "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
       "description": null
     },
@@ -387,7 +389,8 @@
         }
       ],
       "pageDetail": "۶۵ گرمی",
-      "image": null,
+      "image": "img/koluche.webp",
+      "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
       "description": null
     },
@@ -402,7 +405,8 @@
         }
       ],
       "pageDetail": "۶۵ گرمی",
-      "image": null,
+      "image": "img/koluche.webp",
+      "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
       "description": null
     },
@@ -470,7 +474,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/cheesecake-yakhchali.webp",
+      "imageAlt": "یک برش چیزکیک یخچالی لبخند با لایهٔ کرمی و پایهٔ بیسکویتی",
       "ingredients": null,
       "description": null
     }
