@@ -69,8 +69,8 @@
       ],
       "menuDetail": "اسلایسی",
       "pageDetail": "اسلایسی",
-      "image": "img/khoshk-vanili.webp",
-      "imageAlt": "یک برش کیک خشک وانیلی لبخند با رویهٔ طلایی و خطوط تزیینی سفید",
+      "image": "img/khoshk-vanili-v2.webp",
+      "imageAlt": "یک برش کیک خشک وانیلی لبخند در ظرف شفاف با خطوط تزیینی سفید",
       "ingredients": null,
       "description": null
     },
@@ -88,8 +88,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": "img/khis-ganash.webp",
-      "imageAlt": "یک برش کیک خیس شکلاتی لبخند با گاناش",
+      "image": "img/khis-ganash-v2.webp",
+      "imageAlt": "یک برش کیک خیس شکلاتی لبخند در ظرف شفاف با تزیین گاناش",
       "ingredients": null,
       "description": null
     },
@@ -456,7 +456,7 @@
           "wholesale": 160000
         }
       ],
-      "image": "img/entremet-tiramisu.webp",
+      "image": "img/entremet-tiramisu-v2.webp",
       "imageAlt": "عکس آنترومه تیرامیسو لبخند",
       "ingredients": null,
       "description": null
