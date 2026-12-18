@@ -193,7 +193,8 @@
       "menuDetail": "اسلایسی",
       "pageDetail": "اسلایسی",
       "menuHighlight": true,
-      "image": null,
+      "image": "img/marble-havij.webp",
+      "imageAlt": "عکس ماربل هویج لبخند",
       "ingredients": null,
       "description": null
     },
@@ -212,7 +213,8 @@
       "pageDetail": "رینگی · ۸ اسلایس",
       "retailUnit": "هر اسلایس",
       "menuHighlight": true,
-      "image": null,
+      "image": "img/crumble-sib.webp",
+      "imageAlt": "عکس کیک کرامبل سیب لبخند",
       "ingredients": null,
       "description": null
     },
@@ -231,7 +233,8 @@
       "pageDetail": "رینگی · ۸ اسلایس",
       "retailUnit": "هر اسلایس",
       "menuHighlight": true,
-      "image": null,
+      "image": "img/chai-kerem-paniri.webp",
+      "imageAlt": "عکس کیک چای با کرم پنیری لبخند",
       "ingredients": null,
       "description": null
     },
@@ -294,7 +297,8 @@
         }
       ],
       "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
-      "image": null,
+      "image": "img/cookie-crinkle.webp",
+      "imageAlt": "عکس کوکی کرینکل لبخند",
       "ingredients": null,
       "description": null
     },
@@ -310,7 +314,8 @@
       ],
       "menuDetail": "۶۰ گرمی",
       "pageDetail": "۶۰ گرمی",
-      "image": null,
+      "image": "img/cookie-newyorki.webp",
+      "imageAlt": "عکس کوکی نیویورکی لبخند",
       "ingredients": null,
       "description": null
     },
@@ -440,7 +445,8 @@
           "wholesale": 160000
         }
       ],
-      "image": null,
+      "image": "img/entremet-tiramisu.webp",
+      "imageAlt": "عکس آنترومه تیرامیسو لبخند",
       "ingredients": null,
       "description": null
     },
