@@ -327,7 +327,8 @@
       "menuDetail": "۸۰ گرمی",
       "pageDetail": "۸۰ گرمی",
       "menuHighlight": true,
-      "image": null,
+      "image": "img/cookie-lotus.webp",
+      "imageAlt": "عکس کوکی لوتوس لبخند",
       "ingredients": null,
       "description": null
     },
