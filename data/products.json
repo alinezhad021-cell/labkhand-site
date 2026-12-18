@@ -107,7 +107,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/khis-shokolati.webp",
+      "imageAlt": "برش‌های کیک خیس شکلاتی سادهٔ لبخند بدون روکش گاناش",
       "ingredients": null,
       "description": null
     },
@@ -163,8 +164,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": "img/havij-eghtesadi.webp",
-      "imageAlt": "کیک هویج گردو لبخند با طرح پودر قند روی کیک",
+      "image": "img/havij-eghtesadi-v2.webp",
+      "imageAlt": "کیک هویج گردوی سادهٔ لبخند با برش‌های کنار هم و رویهٔ گردو",
       "ingredients": null,
       "description": null
     },
