@@ -86,7 +86,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/khis-ganash.webp",
+      "imageAlt": "یک برش کیک خیس شکلاتی لبخند با گاناش",
       "ingredients": null,
       "description": null
     },
@@ -140,7 +141,8 @@
       "menuRetailDetail": "اسلایسی",
       "pageDetail": "رینگی · ۱۰ اسلایس",
       "retailUnit": "هر اسلایس",
-      "image": null,
+      "image": "img/tiramisu-cake.webp",
+      "imageAlt": "کیک تیرامیسو لبخند با طرح دایره‌ای روی کیک",
       "ingredients": null,
       "description": null
     },
