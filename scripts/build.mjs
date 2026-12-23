@@ -1,73 +1,99 @@
-// Static pages are generated from data/products.json. Run: npm run generate
-import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
-import { resolve, dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const read = path => readFile(join(root, path), 'utf8');
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-function money(n){return Number(n).toLocaleString("en-US").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)])+" تومان";}
-const persianNum = n=>Number(n).toLocaleString("en-US").replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-function priceCells(v,p){
-  const ring=p.retailUnit==="هر اسلایس";
-  const labels=[{kind:"wholesale",name:"عمده",unit:ring?"کیک کامل":""},{kind:"retail",name:"تکی",unit:ring?"هر اسلایس":""}];
-  return `<div class="price-pair" aria-label="قیمت عمده و تکی">${labels.map(l=>`<div class="price-cell price-${l.kind}"><span class="price-type">${l.name}${l.unit?` <small>(${l.unit})</small>`:""}</span><span class="price-amount"><bdi>${persianNum(v[l.kind])}</bdi><small> تومان</small></span></div>`).join("")}</div>`;
+// Generated site pages are the source-of-truth outputs of data/products.json.
+import { readFile,writeFile,mkdir,readdir,unlink,access } from "node:fs/promises";
+import { dirname,join,resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
+const read=p=>readFile(join(root,p),"utf8");
+
+function esc(s){return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");}
+
+function persianNum(v){return Number(v).toLocaleString("en-US").replace(/[0-9]/g,x=>"۰۱۲۳۴۵۶۷۸۹"[Number(x)]);}
+
+function productUrl(p){return "/"+p.category+"/"+p.slug;}
+
+function pricePair(v){return `<div class="price-pair" aria-label="قیمت عمده و تکی"><div class="price-cell price-wholesale"><span class="price-type">عمده</span><span class="price-amount"><bdi>${persianNum(v.wholesale)}</bdi><small>تومان</small></span></div><div class="price-cell price-retail"><span class="price-type">تکی</span><span class="price-amount"><bdi>${persianNum(v.retail)}</bdi><small>تومان</small></span></div></div>`;}
+
+function productCard(p){
+  const image=p.image?`<img src="/${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy" decoding="async">`:`<span class="product-card__missing">تصویر محصول به‌زودی اضافه می‌شود</span>`;
+  const prices=p.variants.length>1?`<div class="variant-stack">${p.variants.map(v=>`<div class="variant-row"><span class="variant-label">${esc(v.label)}</span>${pricePair(v)}</div>`).join("")}</div>`:pricePair(p.variants[0]);
+  return `<a class="product-card" href="${productUrl(p)}" aria-label="${esc(p.name)}؛ نحوه سفارش و مواد اولیه"><div class="product-card__photo">${image}<h3 class="product-card__name">${esc(p.name)}</h3><span class="product-card__badge">${esc(p.badge||"عددی")}</span></div><div class="product-card__meta">${prices}<span class="product-card__cta">نحوه سفارش و مواد اولیه <span aria-hidden="true">←</span></span></div></a>`;
 }
-function renderMenuProduct(p){
-  const title=`<h3 class="name${p.menuHighlight?" autumn":""}">${esc(p.name)}</h3>`;
-  const href=`<a class="view-btn" href="items/${p.slug}.html">مشاهده مواد اولیه و تصویر</a>`;
-  if(p.variants.length>1){
-    const rows=p.variants.map(v=>`<div class="vrow"><span class="vlabel">${esc(v.label)}</span>${priceCells(v,p)}</div>`).join("");
-    return `<article class="item multi"><div class="info">${title}${href}</div><div class="variant-list">${rows}</div></article>`;
-  }
-  const detail=p.menuDetail?`<span class="detail">${esc(p.menuDetail)}</span>`:"";
-  return `<article class="item"><div class="info">${title}${detail}${href}</div>${priceCells(p.variants[0],p)}</article>`;
+
+function categoryNav(d){return `<nav class="category-nav" aria-label="دسته‌بندی محصولات">${d.categories.filter(c=>c.active!==false).map(c=>`<a href="/categories/${c.slug}">${esc(c.name)}</a>`).join("")}</nav>`;}
+
+function renderIndex(t,d){
+  const sections=d.categories.filter(c=>c.active!==false).map(c=>{const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);return `<section class="catalog-section" id="${c.slug}"><div class="section-heading"><h2>${esc(c.name)}</h2><a href="/categories/${c.slug}" class="all-products-link">مشاهده همه محصولات</a></div>${c.note?`<p class="section-note">${esc(c.note)}</p>`:""}<div class="product-grid">${ps.slice(0,4).map(productCard).join("")}</div></section>`;}).join("\n");
+  return t.replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{CATALOG}}",sections);
 }
-function renderCatalog(d){
-  return d.categories.filter(c=>c.active!==false).map(c=>{
-    const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);
-    return `  <!-- ${esc(c.name)} -->\n  <section class="catalog-section">\n    <h2>${esc(c.name)}</h2>\n${c.note?`    <p class="section-note">${esc(c.note)}</p>\n`:""}    <div class="product-grid">\n${ps.map(p=>"      "+renderMenuProduct(p)).join("\n")}\n    </div>\n  </section>`;
-  }).join("\n\n");
+
+function renderCategory(t,c,d){
+ const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);
+ return t.replaceAll("{{TITLE}}",esc(`${c.name} | محصولات لبخند`)).replaceAll("{{META_DESCRIPTION}}",esc(c.description))
+ .replaceAll("{{CANONICAL}}",`https://www.labkhandhandbake.ir/categories/${c.slug}`)
+ .replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{CATEGORY_TITLE}}",esc(c.name))
+ .replaceAll("{{CATEGORY_DESCRIPTION}}",esc(c.description))
+ .replaceAll("{{CATEGORY_NOTE}}",c.note?`<p class="section-note">${esc(c.note)}</p>`:"")
+ .replaceAll("{{CATEGORY_PRODUCTS}}",ps.map(productCard).join("\n"));
 }
-function renderIndex(t,d){return t.replace("{{CATALOG}}",renderCatalog(d));}
-function renderItem(t,p){
-  const head=`  <div class="item-head">\n    <h1>${esc(p.name)}</h1>\n${p.pageDetail?`    <p class="item-detail">${esc(p.pageDetail)}</p>\n`:""}    <div class="product-price-list">${p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${priceCells(v,p)}</div>`).join("")}</div>\n  </div>`;
-  const photo=p.image?`<img class="product-photo photo-img" src="../${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}" loading="lazy">`:`<div class="photo-ph">عکس محصول به‌زودی اضافه می‌شود</div>`;
-  const content=p.ingredients?.length?`<p>${p.ingredients.map(x=>esc(x)).join("، ")}</p>${p.description?`\n    <p>${esc(p.description)}</p>`:""}`:`<p>${p.description?esc(p.description):"توضیحات و مواد تشکیل‌دهندهٔ این محصول به‌زودی اضافه می‌شود."}</p>`;
-  return t.replace("{{TITLE}}",esc(p.seoTitle||`${p.name} | لبخند`))
-          .replace("{{META_DESCRIPTION}}",esc(p.seoDescription||`${p.name} — منوی محصولات لبخند (Labkhand Handbake)`))
-          .replace("{{HEAD}}",head).replace("{{PHOTO}}",photo).replace("{{DESCRIPTION}}",content);
+
+function renderItem(t,p,d){
+  const category=d.categories.find(c=>c.slug===p.category);
+  const title=p.seoTitle||`${p.name} | لبخند`;
+  const meta=p.seoDescription||`${p.name}؛ قیمت عمده و تکی، نحوه سفارش و اطلاعات محصول در لبخند.`;
+  const photo=p.image?`<img class="product-photo photo-img" src="/${esc(p.image)}" alt="${esc(p.imageAlt||p.name)}">`:`<div class="photo-ph">تصویر محصول به‌زودی اضافه می‌شود</div>`;
+  const prices=p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${pricePair(v)}</div>`).join("");
+  const ingredients=p.ingredients?.length?`<p>${p.ingredients.map(esc).join("، ")}</p>`:`<p>فهرست مواد اولیه این محصول هنوز ثبت نشده است. برای اطلاع از مواد اولیه، هنگام ثبت سفارش سؤال کنید.</p>`;
+  const description=p.description?`<p>${esc(p.description)}</p>`:"";
+  const crumbs=`<nav class="breadcrumbs" aria-label="مسیر صفحه"><a href="/">خانه</a><span> / </span><a href="/categories/${category.slug}">${esc(category.name)}</a><span> / </span><span>${esc(p.name)}</span></nav>`;
+  return t.replaceAll("{{TITLE}}",esc(title)).replaceAll("{{META_DESCRIPTION}}",esc(meta))
+  .replaceAll("{{CANONICAL}}",`https://www.labkhandhandbake.ir${productUrl(p)}`)
+  .replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{BREADCRUMBS}}",crumbs)
+  .replaceAll("{{PRODUCT_NAME}}",esc(p.name)).replaceAll("{{PRODUCT_BADGE}}",esc(p.badge))
+  .replaceAll("{{PRODUCT_PHOTO}}",photo).replaceAll("{{PRODUCT_PRICES}}",prices)
+  .replaceAll("{{INGREDIENTS}}",ingredients).replaceAll("{{DESCRIPTION}}",description);
 }
+
 function validateCatalog(d){
-  if(!Array.isArray(d.categories)||!Array.isArray(d.products))throw Error("Catalog needs categories and products.");
-  const ids=new Set(),slugs=new Set();
-  for(const c of d.categories){if(!/^[a-z0-9-]+$/.test(c.slug)||ids.has(c.slug))throw Error("Invalid or duplicated category "+c.slug);ids.add(c.slug);}
+  if(!Array.isArray(d.categories)||!Array.isArray(d.products))throw Error("Missing catalog.");
+  const categories=new Set(),routes=new Set(),legacy=new Set();
+  for(const c of d.categories){if(!/^[a-z0-9-]+$/.test(c.slug)||categories.has(c.slug))throw Error("Duplicate category "+c.slug);categories.add(c.slug);}
   for(const p of d.products){
-    if(!/^[a-z0-9-]+$/.test(p.slug)||slugs.has(p.slug))throw Error("Invalid or duplicated product slug "+p.slug);
-    slugs.add(p.slug);
-    if(!ids.has(p.category)||!p.name||!Array.isArray(p.variants)||!p.variants.length)throw Error("Invalid product "+p.slug);
-    for(const v of p.variants){if(!Number.isSafeInteger(v.wholesale)||v.wholesale<=0||!Number.isSafeInteger(v.retail)||v.retail<=0)throw Error("Invalid price in "+p.slug);}
-    if(p.variants.length>1&&p.variants.some(v=>!v.label))throw Error("Multi-variant product requires variant labels: "+p.slug);
-    if(p.image&&!/^img\/[a-zA-Z0-9/_-]+\.(?:jpe?g|png|webp|avif)$/.test(p.image))throw Error("Invalid image path for "+p.slug);
+    const url=productUrl(p);
+    if(!/^[a-z0-9-]+$/.test(p.slug)||routes.has(url)||!categories.has(p.category))throw Error("Bad route "+url);
+    if(!p.legacySlug||legacy.has(p.legacySlug))throw Error("Bad legacy URL "+p.slug);
+    routes.add(url);legacy.add(p.legacySlug);
+    if(!p.name||!p.variants?.length)throw Error("Missing product fields "+url);
+    for(const v of p.variants){if(!Number.isSafeInteger(v.wholesale)||v.wholesale<=0||!Number.isSafeInteger(v.retail)||v.retail<=0)throw Error("Invalid price "+url);}
+    if(p.variants.length>1&&p.variants.some(v=>!v.label))throw Error("Missing variant labels "+url);
+    if(p.image&&!/^img\/[a-zA-Z0-9/_-]+\.(?:jpe?g|png|webp|avif)$/.test(p.image))throw Error("Bad image "+url);
+    if(p.ringSliceCount)for(const v of p.variants)if(v.ringWholesale!==v.wholesale*p.ringSliceCount)throw Error("Bad ring calculation "+url);
   }
 }
-const data=JSON.parse(await read('data/products.json'));
-validateCatalog(data);
-const indexTemplate=await read('templates/index.html');
-const itemTemplate=await read('templates/item.html');
-const expected=[['index.html',renderIndex(indexTemplate,data)],...data.products.map(p=>[`items/${p.slug}.html`,renderItem(itemTemplate,p)])];
-const check=process.argv.includes('--check');
-let errors=0;
-for(const [path,html] of expected){
+
+function makePages(d,indexT,categoryT,itemT){
+  validateCatalog(d);
+  const pages=new Map([["index.html",renderIndex(indexT,d)]]);
+  for(const c of d.categories)if(c.active!==false)pages.set(`categories/${c.slug}.html`,renderCategory(categoryT,c,d));
+  for(const p of d.products)pages.set(`${p.category}/${p.slug}.html`,renderItem(itemT,p,d));
+  const links=["https://www.labkhandhandbake.ir/",...d.categories.filter(c=>c.active!==false).map(c=>`https://www.labkhandhandbake.ir/categories/${c.slug}`),...d.products.map(p=>`https://www.labkhandhandbake.ir${productUrl(p)}`)];
+  pages.set("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links.map(s=>`<url><loc>${esc(s)}</loc></url>`).join("")}</urlset>\n`);
+  pages.set("robots.txt","User-agent: *\nAllow: /\nSitemap: https://www.labkhandhandbake.ir/sitemap.xml\n");
+  return pages;
+}
+
+const d=JSON.parse(await read("data/products.json"));
+const pages=makePages(d,await read("templates/index.html"),await read("templates/category.html"),await read("templates/item.html"));
+const check=process.argv.includes("--check");
+let issues=0;
+for(const p of d.products)if(p.image)await access(join(root,p.image)).catch(()=>{console.error("Missing image:",p.image);issues++;});
+for(const [path,html] of pages){
   const target=join(root,path);
-  if(check){
-    const current=await readFile(target,'utf8').catch(()=>null);
-    if(current!==html){console.error('Out of date:',path);errors++;}
-  }else{
-    await mkdir(dirname(target),{recursive:true});
-    await writeFile(target,html,'utf8');
-  }
+  if(check){if((await readFile(target,"utf8").catch(()=>null))!==html){console.error("Out of date:",path);issues++;}}
+  else{await mkdir(dirname(target),{recursive:true});await writeFile(target,html,"utf8");}
 }
-const listed=(await readdir(join(root,'items'))).filter(x=>x.endsWith('.html'));
-const expectedSlugs=new Set(data.products.map(p=>p.slug+'.html'));
-for(const file of listed){if(!expectedSlugs.has(file)){console.error('Unexpected old product page:',file);errors++;}}
-if(errors){process.exitCode=1;}else console.log(check?'Generated pages match the catalog.':`Generated ${expected.length} HTML pages.`);
+const oldFiles=await readdir(join(root,"items")).catch(()=>[]);
+for(const f of oldFiles.filter(f=>f.endsWith(".html"))){
+  if(check){console.error("Legacy page must redirect, not remain as HTML:",f);issues++;}
+  else await unlink(join(root,"items",f));
+}
+if(issues)process.exitCode=1;else console.log(check?"Catalog pages up to date.":`Generated ${pages.size} files.`);

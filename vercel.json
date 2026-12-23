@@ -1,1 +1,267 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"trailingSlash":false}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/items/se-shir",
+      "destination": "/cakes/tres-leches-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/se-shir.html",
+      "destination": "/cakes/tres-leches-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/sharbat",
+      "destination": "/cakes/syrup-soaked-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/sharbat.html",
+      "destination": "/cakes/syrup-soaked-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khoshk-vanili",
+      "destination": "/cakes/vanilla-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khoshk-vanili.html",
+      "destination": "/cakes/vanilla-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khis-ganash",
+      "destination": "/cakes/moist-chocolate-ganache-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khis-ganash.html",
+      "destination": "/cakes/moist-chocolate-ganache-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khis-shokolati",
+      "destination": "/cakes/moist-chocolate-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/khis-shokolati.html",
+      "destination": "/cakes/moist-chocolate-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/shokolati-khamei",
+      "destination": "/cakes/chocolate-cream-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/shokolati-khamei.html",
+      "destination": "/cakes/chocolate-cream-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/tiramisu-cake",
+      "destination": "/desserts/tiramisu-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/tiramisu-cake.html",
+      "destination": "/desserts/tiramisu-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/havij-eghtesadi",
+      "destination": "/cakes/classic-carrot-walnut-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/havij-eghtesadi.html",
+      "destination": "/cakes/classic-carrot-walnut-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/havij-kerem-paniri",
+      "destination": "/cakes/carrot-walnut-cream-cheese-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/havij-kerem-paniri.html",
+      "destination": "/cakes/carrot-walnut-cream-cheese-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/marble-havij",
+      "destination": "/cakes/carrot-marble-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/marble-havij.html",
+      "destination": "/cakes/carrot-marble-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/crumble-sib",
+      "destination": "/cakes/apple-crumble-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/crumble-sib.html",
+      "destination": "/cakes/apple-crumble-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/chai-kerem-paniri",
+      "destination": "/cakes/tea-cream-cheese-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/chai-kerem-paniri.html",
+      "destination": "/cakes/tea-cream-cheese-cake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-ghahve-shokolat",
+      "destination": "/cookies/coffee-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-ghahve-shokolat.html",
+      "destination": "/cookies/coffee-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-chocolate",
+      "destination": "/cookies/double-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-chocolate.html",
+      "destination": "/cookies/double-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-crinkle",
+      "destination": "/cookies/chocolate-crinkle-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-crinkle.html",
+      "destination": "/cookies/chocolate-crinkle-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-newyorki",
+      "destination": "/cookies/new-york-style-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-newyorki.html",
+      "destination": "/cookies/new-york-style-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-lotus",
+      "destination": "/cookies/lotus-biscoff-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-lotus.html",
+      "destination": "/cookies/lotus-biscoff-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-shokolati-rezhimi",
+      "destination": "/cookies/diet-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cookie-shokolati-rezhimi.html",
+      "destination": "/cookies/diet-chocolate-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-gerdooi",
+      "destination": "/persian-cookies/walnut-filled-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-gerdooi.html",
+      "destination": "/persian-cookies/walnut-filled-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-majoon",
+      "destination": "/persian-cookies/majoon-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-majoon.html",
+      "destination": "/persian-cookies/majoon-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-khormai",
+      "destination": "/persian-cookies/date-filled-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-khormai.html",
+      "destination": "/persian-cookies/date-filled-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-nargili",
+      "destination": "/persian-cookies/coconut-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/koluche-nargili.html",
+      "destination": "/persian-cookies/coconut-persian-cookie",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-double-chocolate",
+      "destination": "/desserts/double-chocolate-cheesecake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-double-chocolate.html",
+      "destination": "/desserts/double-chocolate-cheesecake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/entremet-tiramisu",
+      "destination": "/desserts/tiramisu-entremet",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/entremet-tiramisu.html",
+      "destination": "/desserts/tiramisu-entremet",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-san-sebastian",
+      "destination": "/desserts/san-sebastian-cheesecake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-san-sebastian.html",
+      "destination": "/desserts/san-sebastian-cheesecake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-yakhchali",
+      "destination": "/desserts/no-bake-cheesecake",
+      "statusCode": 301
+    },
+    {
+      "source": "/items/cheesecake-yakhchali.html",
+      "destination": "/desserts/no-bake-cheesecake",
+      "statusCode": 301
+    }
+  ]
+}

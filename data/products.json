@@ -1,49 +1,55 @@
 {
   "categories": [
     {
-      "slug": "cake",
-      "name": "کیک‌ها",
-      "active": true
-    },
-    {
-      "slug": "cookie",
-      "name": "کوکی‌ها",
-      "active": true
-    },
-    {
-      "slug": "koluche",
-      "name": "کلوچه‌ها",
+      "slug": "cakes",
+      "name": "کیک",
       "active": true,
-      "note": "۶۵ گرمی"
+      "description": "انواع کیک‌های لبخند برای سفارش عمده و تکی."
     },
     {
-      "slug": "dessert",
-      "name": "دسرها",
-      "active": true
+      "slug": "cookies",
+      "name": "کوکی",
+      "active": true,
+      "description": "کوکی‌های لبخند در طعم‌ها و وزن‌های مختلف."
+    },
+    {
+      "slug": "desserts",
+      "name": "چیزکیک و تیرامیسو",
+      "active": true,
+      "description": "چیزکیک‌ها و دسرهای تیرامیسو لبخند."
+    },
+    {
+      "slug": "persian-cookies",
+      "name": "کلوچه",
+      "active": true,
+      "note": "۶۵ گرمی",
+      "description": "انواع کلوچه‌های لبخند با طعم‌های مختلف."
     }
   ],
   "products": [
     {
-      "slug": "se-shir",
+      "slug": "tres-leches-cake",
       "name": "کیک سه‌شیر",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 164000,
           "wholesale": 120000
         }
       ],
-      "menuDetail": "ظرفی",
-      "pageDetail": "ظرفی",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/se-shir.webp",
       "imageAlt": "کیک سه‌شیر ظرفی لبخند با خامه، پسته و گل محمدی",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "se-shir",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "sharbat",
+      "slug": "syrup-soaked-cake",
       "name": "کیک شربتی",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 116000,
@@ -55,12 +61,14 @@
       "image": "img/sharbat.webp",
       "imageAlt": "کیک شربتی لبخند با رویهٔ طلایی و پودر نارگیل در ظرف شفاف",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "sharbat",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "khoshk-vanili",
+      "slug": "vanilla-cake",
       "name": "کیک خشک وانیلی",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 104000,
@@ -72,126 +80,128 @@
       "image": "img/khoshk-vanili-v2.webp",
       "imageAlt": "یک برش کیک خشک وانیلی لبخند در ظرف شفاف با خطوط تزیینی سفید",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "khoshk-vanili",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "khis-ganash",
+      "slug": "moist-chocolate-ganache-cake",
       "name": "کیک خیس شکلاتی با گاناش",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 154000,
           "wholesale": 1100000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/khis-ganash-v2.webp",
       "imageAlt": "یک برش کیک خیس شکلاتی لبخند در ظرف شفاف با تزیین گاناش",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "khis-ganash",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "khis-shokolati",
+      "slug": "moist-chocolate-cake",
       "name": "کیک خیس شکلاتی",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 116000,
           "wholesale": 800000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/khis-shokolati-v2.webp",
       "imageAlt": "یک برش کیک خیس شکلاتی سادهٔ لبخند روی بشقاب کرم",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "khis-shokolati",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "shokolati-khamei",
+      "slug": "chocolate-cream-cake",
       "name": "کیک شکلاتی خامه‌ای",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 152000,
           "wholesale": 1100000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/shokolati-khamei.webp",
       "imageAlt": "کیک شکلاتی خامه‌ای لبخند با رویهٔ خامه‌ای",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "shokolati-khamei",
+      "badge": "اسلایسی"
     },
     {
       "slug": "tiramisu-cake",
       "name": "کیک تیرامیسو",
-      "category": "cake",
+      "category": "desserts",
       "variants": [
         {
           "retail": 164000,
           "wholesale": 1200000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/tiramisu-cake.webp",
       "imageAlt": "کیک تیرامیسو لبخند با طرح دایره‌ای روی کیک",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "tiramisu-cake",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "havij-eghtesadi",
+      "slug": "classic-carrot-walnut-cake",
       "name": "کیک هویج گردو اقتصادی",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 104000,
           "wholesale": 700000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/havij-eghtesadi-v2.webp",
       "imageAlt": "کیک هویج گردوی سادهٔ لبخند با برش‌های کنار هم و رویهٔ گردو",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "havij-eghtesadi",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "havij-kerem-paniri",
+      "slug": "carrot-walnut-cream-cheese-cake",
       "name": "کیک هویج گردو با کرم پنیری",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 152000,
           "wholesale": 1100000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/havij-kerem-paniri.webp",
       "imageAlt": "کیک هویج گردو لبخند با لایهٔ کرم پنیری و تزیین گردو",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "havij-kerem-paniri",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "marble-havij",
+      "slug": "carrot-marble-cake",
       "name": "ماربل هویج",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 122000,
@@ -204,52 +214,54 @@
       "image": "img/marble-havij.webp",
       "imageAlt": "عکس ماربل هویج لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "marble-havij",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "crumble-sib",
+      "slug": "apple-crumble-cake",
       "name": "کیک کرامبل سیب",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 158000,
           "wholesale": 920000
         }
       ],
-      "menuDetail": "رینگی · ۸ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۸ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "menuHighlight": true,
       "image": "img/crumble-sib.webp",
       "imageAlt": "عکس کیک کرامبل سیب لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "crumble-sib",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "chai-kerem-paniri",
+      "slug": "tea-cream-cheese-cake",
       "name": "کیک چای با کرم پنیری",
-      "category": "cake",
+      "category": "cakes",
       "variants": [
         {
           "retail": 158000,
           "wholesale": 920000
         }
       ],
-      "menuDetail": "رینگی · ۸ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۸ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "menuHighlight": true,
       "image": "img/chai-kerem-paniri.webp",
       "imageAlt": "عکس کیک چای با کرم پنیری لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "chai-kerem-paniri",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "cookie-ghahve-shokolat",
+      "slug": "coffee-chocolate-cookie",
       "name": "کوکی قهوه و شکلات",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "label": "۱۰ گرمی",
@@ -265,12 +277,14 @@
       "pageDetail": "۱۰ گرمی و ۱۵ گرمی",
       "image": null,
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-ghahve-shokolat",
+      "badge": "عددی"
     },
     {
-      "slug": "cookie-chocolate",
+      "slug": "double-chocolate-cookie",
       "name": "کوکی دبل چاکلت",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "label": "۱۰ گرمی",
@@ -287,12 +301,14 @@
       "image": "img/cookie-chocolate.webp",
       "imageAlt": "کوکی دبل چاکلت لبخند با خمیر کاکائویی و تکه‌های شکلات",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-chocolate",
+      "badge": "عددی"
     },
     {
-      "slug": "cookie-crinkle",
+      "slug": "chocolate-crinkle-cookie",
       "name": "کوکی کرینکل",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "label": "۱۰ گرمی",
@@ -309,12 +325,14 @@
       "image": "img/cookie-crinkle.webp",
       "imageAlt": "عکس کوکی کرینکل لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-crinkle",
+      "badge": "عددی"
     },
     {
-      "slug": "cookie-newyorki",
+      "slug": "new-york-style-cookie",
       "name": "کوکی نیویورکی",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "retail": 106000,
@@ -326,12 +344,14 @@
       "image": "img/cookie-newyorki.webp",
       "imageAlt": "عکس کوکی نیویورکی لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-newyorki",
+      "badge": "عددی"
     },
     {
-      "slug": "cookie-lotus",
+      "slug": "lotus-biscoff-cookie",
       "name": "کوکی لوتوس",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "retail": 142000,
@@ -344,12 +364,14 @@
       "image": "img/cookie-lotus.webp",
       "imageAlt": "عکس کوکی لوتوس لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-lotus",
+      "badge": "عددی"
     },
     {
-      "slug": "cookie-shokolati-rezhimi",
+      "slug": "diet-chocolate-cookie",
       "name": "کوکی شکلاتی رژیمی",
-      "category": "cookie",
+      "category": "cookies",
       "variants": [
         {
           "retail": 64000,
@@ -361,12 +383,14 @@
       "image": "img/cookie-shokolati-rezhimi.webp",
       "imageAlt": "کوکی شکلاتی رژیمی لبخند با تکه‌های شکلات روی کوکی",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cookie-shokolati-rezhimi",
+      "badge": "عددی"
     },
     {
-      "slug": "koluche-gerdooi",
+      "slug": "walnut-filled-persian-cookie",
       "name": "کلوچه گردویی",
-      "category": "koluche",
+      "category": "persian-cookies",
       "variants": [
         {
           "retail": 64000,
@@ -377,12 +401,14 @@
       "image": "img/koluche.webp",
       "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "koluche-gerdooi",
+      "badge": "عددی"
     },
     {
-      "slug": "koluche-majoon",
+      "slug": "majoon-persian-cookie",
       "name": "کلوچه معجون",
-      "category": "koluche",
+      "category": "persian-cookies",
       "variants": [
         {
           "retail": 88000,
@@ -393,12 +419,14 @@
       "image": "img/koluche.webp",
       "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "koluche-majoon",
+      "badge": "عددی"
     },
     {
-      "slug": "koluche-khormai",
+      "slug": "date-filled-persian-cookie",
       "name": "کلوچه خرمایی",
-      "category": "koluche",
+      "category": "persian-cookies",
       "variants": [
         {
           "retail": 76000,
@@ -409,12 +437,14 @@
       "image": "img/koluche.webp",
       "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "koluche-khormai",
+      "badge": "عددی"
     },
     {
-      "slug": "koluche-nargili",
+      "slug": "coconut-persian-cookie",
       "name": "کلوچه نارگیلی",
-      "category": "koluche",
+      "category": "persian-cookies",
       "variants": [
         {
           "retail": 58000,
@@ -425,31 +455,33 @@
       "image": "img/koluche.webp",
       "imageAlt": "کلوچه‌های گرد و طلایی لبخند با طرح مُهر روی خمیر",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "koluche-nargili",
+      "badge": "عددی"
     },
     {
-      "slug": "cheesecake-double-chocolate",
+      "slug": "double-chocolate-cheesecake",
       "name": "چیزکیک دبل چاکلت",
-      "category": "dessert",
+      "category": "desserts",
       "variants": [
         {
           "retail": 218000,
           "wholesale": 1650000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/cheesecake-double-chocolate.webp",
       "imageAlt": "یک برش چیزکیک دبل چاکلت لبخند با پایهٔ شکلاتی و تزیین بیسکویت",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cheesecake-double-chocolate",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "entremet-tiramisu",
+      "slug": "tiramisu-entremet",
       "name": "آنترومه تیرامیسو",
-      "category": "dessert",
+      "category": "desserts",
       "variants": [
         {
           "retail": 212000,
@@ -459,45 +491,49 @@
       "image": "img/entremet-tiramisu-v2.webp",
       "imageAlt": "عکس آنترومه تیرامیسو لبخند",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "entremet-tiramisu",
+      "pageDetail": "اسلایسی",
+      "menuDetail": "اسلایسی",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "cheesecake-san-sebastian",
+      "slug": "san-sebastian-cheesecake",
       "name": "چیزکیک سن سباستین",
-      "category": "dessert",
+      "category": "desserts",
       "variants": [
         {
           "retail": 224000,
           "wholesale": 1700000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/cheesecake-san-sebastian-v2.webp",
       "imageAlt": "چیزکیک سن‌سباستین لبخند با رویهٔ برشته روی بشقاب کرم",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cheesecake-san-sebastian",
+      "badge": "اسلایسی"
     },
     {
-      "slug": "cheesecake-yakhchali",
+      "slug": "no-bake-cheesecake",
       "name": "چیزکیک یخچالی",
-      "category": "dessert",
+      "category": "desserts",
       "variants": [
         {
           "retail": 140000,
           "wholesale": 1000000
         }
       ],
-      "menuDetail": "رینگی · ۱۰ اسلایس",
-      "menuRetailDetail": "اسلایسی",
-      "pageDetail": "رینگی · ۱۰ اسلایس",
-      "retailUnit": "هر اسلایس",
+      "menuDetail": "اسلایسی",
+      "pageDetail": "اسلایسی",
       "image": "img/cheesecake-yakhchali-v3.webp",
       "imageAlt": "یک برش چیزکیک یخچالی لبخند روی بشقاب کرم",
       "ingredients": null,
-      "description": null
+      "description": null,
+      "legacySlug": "cheesecake-yakhchali",
+      "badge": "اسلایسی"
     }
   ]
 }
