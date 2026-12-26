@@ -262,6 +262,26 @@
       "source": "/items/cheesecake-yakhchali.html",
       "destination": "/desserts/no-bake-cheesecake",
       "statusCode": 301
+    },
+    {
+      "source": "/categories/cakes",
+      "destination": "/cakes",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/cookies",
+      "destination": "/cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/desserts",
+      "destination": "/desserts",
+      "statusCode": 301
+    },
+    {
+      "source": "/categories/persian-cookies",
+      "destination": "/persian-cookies",
+      "statusCode": 301
     }
   ]
 }

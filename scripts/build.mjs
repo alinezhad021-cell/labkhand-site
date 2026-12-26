@@ -19,17 +19,17 @@ function productCard(p){
   return `<a class="product-card" href="${productUrl(p)}" aria-label="${esc(p.name)}؛ نحوه سفارش و مواد اولیه"><div class="product-card__photo">${image}<h3 class="product-card__name">${esc(p.name)}</h3><span class="product-card__badge">${esc(p.badge||"عددی")}</span></div><div class="product-card__meta">${prices}<span class="product-card__cta">نحوه سفارش و مواد اولیه <span aria-hidden="true">←</span></span></div></a>`;
 }
 
-function categoryNav(d){return `<nav class="category-nav" aria-label="دسته‌بندی محصولات">${d.categories.filter(c=>c.active!==false).map(c=>`<a href="/categories/${c.slug}">${esc(c.name)}</a>`).join("")}</nav>`;}
+function categoryNav(d){return `<nav class="category-nav" aria-label="دسته‌بندی محصولات">${d.categories.filter(c=>c.active!==false).map(c=>`<a href="/${c.slug}">${esc(c.name)}</a>`).join("")}</nav>`;}
 
 function renderIndex(t,d){
-  const sections=d.categories.filter(c=>c.active!==false).map(c=>{const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);return `<section class="catalog-section" id="${c.slug}"><div class="section-heading"><h2>${esc(c.name)}</h2><a href="/categories/${c.slug}" class="all-products-link">مشاهده همه محصولات</a></div>${c.note?`<p class="section-note">${esc(c.note)}</p>`:""}<div class="product-grid">${ps.slice(0,4).map(productCard).join("")}</div></section>`;}).join("\n");
+  const sections=d.categories.filter(c=>c.active!==false).map(c=>{const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);return `<section class="catalog-section" id="${c.slug}"><div class="section-heading"><h2>${esc(c.name)}</h2><a href="/${c.slug}" class="all-products-link">مشاهده همه محصولات</a></div>${c.note?`<p class="section-note">${esc(c.note)}</p>`:""}<div class="product-grid">${ps.slice(0,4).map(productCard).join("")}</div></section>`;}).join("\n");
   return t.replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{CATALOG}}",sections);
 }
 
 function renderCategory(t,c,d){
  const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);
  return t.replaceAll("{{TITLE}}",esc(`${c.name} | محصولات لبخند`)).replaceAll("{{META_DESCRIPTION}}",esc(c.description))
- .replaceAll("{{CANONICAL}}",`https://www.labkhandhandbake.ir/categories/${c.slug}`)
+ .replaceAll("{{CANONICAL}}",`https://www.labkhandhandbake.ir/${c.slug}`)
  .replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{CATEGORY_TITLE}}",esc(c.name))
  .replaceAll("{{CATEGORY_DESCRIPTION}}",esc(c.description))
  .replaceAll("{{CATEGORY_NOTE}}",c.note?`<p class="section-note">${esc(c.note)}</p>`:"")
@@ -44,7 +44,7 @@ function renderItem(t,p,d){
   const prices=p.variants.map(v=>`<div class="product-price-row">${v.label?`<p class="product-variant-label">${esc(v.label)}</p>`:""}${pricePair(v)}</div>`).join("");
   const ingredients=p.ingredients?.length?`<p>${p.ingredients.map(esc).join("، ")}</p>`:`<p>فهرست مواد اولیه این محصول هنوز ثبت نشده است. برای اطلاع از مواد اولیه، هنگام ثبت سفارش سؤال کنید.</p>`;
   const description=p.description?`<p>${esc(p.description)}</p>`:"";
-  const crumbs=`<nav class="breadcrumbs" aria-label="مسیر صفحه"><a href="/">خانه</a><span> / </span><a href="/categories/${category.slug}">${esc(category.name)}</a><span> / </span><span>${esc(p.name)}</span></nav>`;
+  const crumbs=`<nav class="breadcrumbs" aria-label="مسیر صفحه"><a href="/">خانه</a><span> / </span><a href="/${category.slug}">${esc(category.name)}</a><span> / </span><span>${esc(p.name)}</span></nav>`;
   return t.replaceAll("{{TITLE}}",esc(title)).replaceAll("{{META_DESCRIPTION}}",esc(meta))
   .replaceAll("{{CANONICAL}}",`https://www.labkhandhandbake.ir${productUrl(p)}`)
   .replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{BREADCRUMBS}}",crumbs)
@@ -73,16 +73,16 @@ function validateCatalog(d){
 function makePages(d,indexT,categoryT,itemT){
   validateCatalog(d);
   const pages=new Map([["index.html",renderIndex(indexT,d)]]);
-  for(const c of d.categories)if(c.active!==false)pages.set(`categories/${c.slug}.html`,renderCategory(categoryT,c,d));
+  for(const c of d.categories)if(c.active!==false)pages.set(`${c.slug}.html`,renderCategory(categoryT,c,d));
   for(const p of d.products)pages.set(`${p.category}/${p.slug}.html`,renderItem(itemT,p,d));
-  const links=["https://www.labkhandhandbake.ir/",...d.categories.filter(c=>c.active!==false).map(c=>`https://www.labkhandhandbake.ir/categories/${c.slug}`),...d.products.map(p=>`https://www.labkhandhandbake.ir${productUrl(p)}`)];
+  const links=["https://www.labkhandhandbake.ir/",...d.categories.filter(c=>c.active!==false).map(c=>`https://www.labkhandhandbake.ir/${c.slug}`),...d.products.map(p=>`https://www.labkhandhandbake.ir${productUrl(p)}`)];
   pages.set("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links.map(s=>`<url><loc>${esc(s)}</loc></url>`).join("")}</urlset>\n`);
   pages.set("robots.txt","User-agent: *\nAllow: /\nSitemap: https://www.labkhandhandbake.ir/sitemap.xml\n");
   return pages;
 }
 
 const d=JSON.parse(await read("data/products.json"));
-const pages=makePages(d,await read("templates/index.html"),await read("templates/category.html"),await read("templates/item.html"));
+const pages=makePages(d,(await read("templates/index.html")).trimEnd(),(await read("templates/category.html")).trimEnd(),(await read("templates/item.html")).trimEnd());
 const check=process.argv.includes("--check");
 let issues=0;
 for(const p of d.products)if(p.image)await access(join(root,p.image)).catch(()=>{console.error("Missing image:",p.image);issues++;});
