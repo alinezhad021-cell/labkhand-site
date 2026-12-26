@@ -4,3 +4,5 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}.site-header{display:grid;g
 
 /* Compact, permanently expanded footer and centered categories */
 .category-nav{justify-content:safe center}.site-header>a[aria-label="صفحه اصلی لبخند"]{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#344332}.brand-tagline{font-size:clamp(11px,2.8vw,16px);white-space:nowrap;line-height:1.6;font-weight:700}.site-footer{gap:16px;padding:20px 18px}.footer-brand img{width:90px;max-width:100%}.footer-group h2{font-size:16px;margin:0 0 6px}.site-footer a{margin:3px 0}.site-footer p{line-height:1.7}.footer-group{min-width:0}@media(max-width:620px){.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}.footer-brand{grid-column:1/-1}.footer-brand img{width:70px}.footer-group:last-child{grid-column:1/-1}.footer-group h2{font-size:15px}.site-footer a,.site-footer p{font-size:13px}}
+
+.site-footer .telegram-icon,.info-page .telegram-icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;vertical-align:middle}.telegram-icon svg{display:block;flex:none}
