@@ -22,8 +22,8 @@ function productCard(p){
 function categoryNav(d){return `<nav class="category-nav" aria-label="دسته‌بندی محصولات">${d.categories.filter(c=>c.active!==false).map(c=>`<a href="/${c.slug}">${esc(c.name)}</a>`).join("")}</nav>`;}
 
 function renderIndex(t,d){
-  const sections=d.categories.filter(c=>c.active!==false).map(c=>{const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);return `<section class="catalog-section" id="${c.slug}"><div class="section-heading"><h2>${esc(c.name)}</h2><a href="/${c.slug}" class="all-products-link">مشاهده همه محصولات</a></div>${c.note?`<p class="section-note">${esc(c.note)}</p>`:""}<div class="product-grid">${ps.slice(0,4).map(productCard).join("")}</div></section>`;}).join("\n");
-  return t.replaceAll("{{CATEGORY_NAV}}",categoryNav(d)).replaceAll("{{CATALOG}}",sections);
+  const sections=d.categories.filter(c=>c.active!==false).map(c=>{const ps=d.products.filter(p=>p.category===c.slug&&p.available!==false);return `<section class="catalog-section" id="${c.slug}"><div class="section-heading"><h2>${esc(c.name)}</h2><a href="/${c.slug}" class="all-products-link">مشاهده همه محصولات</a></div>${c.note?`<p class="section-note">${esc(c.note)}</p>`:""}<div class="product-grid">${ps.map(productCard).join("")}</div></section>`;}).join("\n");
+  return t.replaceAll("{{CATEGORY_NAV}}",categoryNav(d).replaceAll('href="/','href="#')).replaceAll("{{CATALOG}}",sections);
 }
 
 function renderCategory(t,c,d){
@@ -75,7 +75,7 @@ function makePages(d,indexT,categoryT,itemT){
   const pages=new Map([["index.html",renderIndex(indexT,d)]]);
   for(const c of d.categories)if(c.active!==false)pages.set(`${c.slug}.html`,renderCategory(categoryT,c,d));
   for(const p of d.products)pages.set(`${p.category}/${p.slug}.html`,renderItem(itemT,p,d));
-  const links=["https://www.labkhandhandbake.ir/",...d.categories.filter(c=>c.active!==false).map(c=>`https://www.labkhandhandbake.ir/${c.slug}`),...d.products.map(p=>`https://www.labkhandhandbake.ir${productUrl(p)}`)];
+  const links=["https://www.labkhandhandbake.ir/","https://www.labkhandhandbake.ir/how-to-order","https://www.labkhandhandbake.ir/about-us","https://www.labkhandhandbake.ir/contact-us",...d.categories.filter(c=>c.active!==false).map(c=>`https://www.labkhandhandbake.ir/${c.slug}`),...d.products.map(p=>`https://www.labkhandhandbake.ir${productUrl(p)}`)];
   pages.set("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${links.map(s=>`<url><loc>${esc(s)}</loc></url>`).join("")}</urlset>\n`);
   pages.set("robots.txt","User-agent: *\nAllow: /\nSitemap: https://www.labkhandhandbake.ir/sitemap.xml\n");
   return pages;
