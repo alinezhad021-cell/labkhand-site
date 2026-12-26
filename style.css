@@ -156,7 +156,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid #cbbd9d;display:fle
 .product-card .price-cell{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;text-align:center;gap:5px;padding:0 4px}
 .product-card .price-cell.price-retail{border-right:1px solid #d5c4a8}
 .product-card .price-type{font-size:16px;font-weight:800;color:#2d241c}
-.product-card .price-amount{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px;padding:7px 3px;border-radius:999px;background:var(--lh-saffron);color:white;font-size:clamp(15px,1.8vw,20px);line-height:1.3;font-weight:800;white-space:nowrap;direction:rtl}
+.product-card .price-amount{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px;padding:7px 3px;border-radius:999px;background:#f4e5cf;color:#261f16;font-size:clamp(15px,1.8vw,20px);line-height:1.3;font-weight:800;white-space:nowrap;direction:rtl}
 .product-card .price-cell.price-retail .price-amount{background:#f4e5cf;color:#261f16}
 .product-card .price-amount small{font-size:11px;font-weight:600;white-space:nowrap}
 .product-card__cta{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--lh-olive);color:#fff9e9;border-radius:999px;text-align:center;min-height:37px;padding:7px 9px;font-size:14px;line-height:1.5;font-weight:800;text-decoration:none;margin-top:auto}
@@ -175,3 +175,5 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid #cbbd9d;display:fle
 @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-card__photo{height:220px}}
 @media(max-width:620px){.page{padding-left:16px;padding-right:16px}.product-grid{grid-template-columns:minmax(0,1fr);gap:14px}.product-card__photo{height:230px}.product-detail{grid-template-columns:1fr;gap:16px}.product-detail h1{font-size:28px}.section-heading h2{font-size:27px}.category-nav a{font-size:13px;padding:6px 11px}}
 @media(max-width:370px){.product-card__meta{padding-left:7px;padding-right:7px}.product-card .price-amount{font-size:16px}.product-card__name{font-size:15px}}
+
+.product-card,.product-card *,.product-detail,.product-detail *{font-family:'Gramophone',sans-serif;}
